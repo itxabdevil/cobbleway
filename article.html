@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 8 Best Christmas Markets in Europe for 2026 — Cobbleway</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sapphire: {
+                            DEFAULT: '#0F2537',
+                            dark: '#081420',
+                            light: '#1B3B54',
+                            soft: '#EAF1F7'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            hover: '#B89524',
+                            light: '#FDF8E8',
+                            accent: '#F3D268'
+                        },
+                        pearl: {
+                            DEFAULT: '#F7FAFC',
+                            dark: '#EEF4F8',
+                            border: '#D5E2EC'
+                        },
+                        navy: {
+                            DEFAULT: '#08121E',
+                            muted: '#4A5D6E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F7FAFC; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B89524; }
+    </style>
+</head>
+<body class="bg-pearl text-navy font-sans antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+    <!-- Toast Notification Overlay -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-sapphire-dark/95 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-pearl-dark rounded-2xl overflow-hidden shadow-2xl border border-gold/30">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-sapphire-dark/80 text-white hover:text-gold rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="aspect-[16/9] bg-black">
+                <img id="lightbox-img" src="" alt="Expanded View" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 bg-sapphire-dark text-pearl text-xs flex justify-between items-center">
+                <span id="lightbox-caption" class="font-serif text-sm italic text-gold-accent"></span>
+                <span class="text-slate-300">Cobbleway Archive</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="fixed inset-0 bg-sapphire-dark/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-start justify-center pt-20 px-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative border border-pearl-border">
+            <button onclick="toggleSearchModal()" class="absolute top-6 right-6 text-navy-muted hover:text-sapphire text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold mb-1 block">Journal Search</span>
+            <h3 class="font-serif text-2xl font-bold text-sapphire mb-4">Search Dispatches & City Guides</h3>
+            <div class="relative mb-6">
+                <input type="text" id="search-input" placeholder="Search cities, regions, markets (e.g., Vienna, Black Forest)..." class="w-full pl-11 pr-4 py-3 bg-pearl rounded-xl border border-pearl-border focus:outline-none focus:border-gold font-serif text-lg text-sapphire">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-slate-400"></i>
+            </div>
+            <div class="border-t border-pearl-border pt-4">
+                <p class="text-[11px] font-bold text-navy-muted uppercase tracking-wider mb-3">Trending Topics</p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="article.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Christmas Markets 2026</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Black Forest Germany</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Month-by-Month Italy</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Vienna Coffeehouses</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-pearl/95 backdrop-blur-md border-b border-pearl-border transition-all duration-200">
+        <!-- Top Announcement Bar -->
+        <div class="bg-sapphire text-pearl py-2 px-4 text-xs font-medium tracking-wide border-b border-sapphire-light/30">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-slate-300">Winter 2026 Issue Live:</span>
+                    <a href="article.html" class="underline hover:text-gold transition-colors font-semibold">The 8 Best Christmas Markets in Europe</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-[11px] text-slate-300">
+                    <span><i class="fa-regular fa-compass mr-1 text-gold"></i> Verified On-Location Journalism</span>
+                    <span><i class="fa-solid fa-globe mr-1 text-gold"></i> 38 European Regions Covered</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileNav()" class="md:hidden text-sapphire hover:text-gold p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Header -->
+                <a href="index.html" class="flex flex-col items-center md:items-start group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-sapphire group-hover:text-gold transition-colors">
+                        Cobbleway
+                    </span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-gold -mt-1 group-hover:text-sapphire transition-colors">
+                        European Travel Journal
+                    </span>
+                </a>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-widest text-sapphire">
+                    <a href="index.html" class="hover:text-gold transition-colors py-1">Home</a>
+                    <div class="relative group py-1">
+                        <a href="index.html" class="hover:text-gold transition-colors flex items-center">
+                            Destinations <i class="fa-solid fa-chevron-down text-[9px] ml-1.5 text-gold"></i>
+                        </a>
+                        <div class="absolute top-full left-0 w-52 bg-white border border-pearl-border shadow-2xl rounded-xl py-3 hidden group-hover:block transition-all opacity-0 group-hover:opacity-100">
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Germany & Austria</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Italy & Mediterranean</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">France & Western Europe</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Nordics & Baltic States</a>
+                        </div>
+                    </div>
+                    <a href="article.html" class="hover:text-gold transition-colors py-1 border-b-2 border-gold">Seasonal Guides</a>
+                    <a href="index.html#hidden-places" class="hover:text-gold transition-colors py-1">Hidden Places</a>
+                    <a href="index.html#city-guides" class="hover:text-gold transition-colors py-1">City Guides</a>
+                    <a href="about.html" class="hover:text-gold transition-colors py-1">About</a>
+                </div>
+
+                <!-- Header Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSearchModal()" class="p-2.5 text-sapphire hover:text-gold transition-colors rounded-full hover:bg-pearl-dark" title="Search Journal">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <a href="#newsletter-section" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-sapphire text-gold hover:bg-gold hover:text-sapphire transition-all duration-300 text-xs font-bold tracking-widest uppercase shadow-md">
+                        Subscribe
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden border-t border-pearl-border py-4 px-2 space-y-3">
+                <a href="index.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Home</a>
+                <a href="article.html" class="block py-2 px-3 text-xs font-bold uppercase text-gold hover:bg-pearl rounded-lg"><i class="fa-solid fa-star text-xs mr-2"></i> Seasonal: Christmas Markets 2026</a>
+                <a href="index.html#hidden-places" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Hidden Places</a>
+                <a href="index.html#city-guides" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">City Guides</a>
+                <a href="about.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">About & Manifesto</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ARTICLE PAGE CONTENT -->
+    <main class="flex-grow">
+        
+        <!-- Reading Progress Bar -->
+        <div class="sticky top-20 z-30 w-full bg-pearl-border h-1">
+            <div id="reading-progress" class="bg-gold h-1 w-0 transition-all duration-150"></div>
+        </div>
+
+        <!-- Article Header -->
+        <header class="bg-pearl-dark border-b border-pearl-border pt-8 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <!-- Breadcrumb -->
+                <nav class="flex items-center space-x-2 text-xs text-navy-muted mb-6">
+                    <a href="index.html" class="hover:text-gold">Home</a>
+                    <span>/</span>
+                    <a href="index.html" class="hover:text-gold">Seasonal Guides</a>
+                    <span>/</span>
+                    <span class="text-sapphire font-semibold">Christmas Markets 2026</span>
+                </nav>
+
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="bg-gold text-sapphire-dark text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Seasonal Journal</span>
+                    <span class="text-xs text-navy-muted font-medium"><i class="fa-regular fa-calendar mr-1"></i> Winter 2026 Season</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-sapphire leading-[1.12] mb-6">
+                    The 8 Best Christmas Markets in Europe for 2026
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-navy-muted leading-relaxed mb-8">
+                    An editor’s guide to steam-filled plazas, medieval gingerbread hearths, dates, and local glühwein traditions across Austria, Germany, France, Hungary & Estonia.
+                </p>
+
+                <!-- Byline & Social Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-pearl-border text-xs">
+                    <div class="flex items-center space-x-3">
+                        <img src="images/elena-rostova.jpg" alt="Elena Rostova Author Photo" class="w-10 h-10 rounded-full object-cover border border-gold/40 shadow-sm">
+                        <div>
+                            <p class="font-bold text-sapphire">Written by Elena Rostova</p>
+                            <p class="text-navy-muted text-[11px]">Senior European Editor • Updated Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-navy-muted">
+                        <span class="flex items-center"><i class="fa-regular fa-clock mr-1.5 text-gold"></i> 12 Min Read</span>
+                        <button onclick="bookmarkArticle('Christmas Markets 2026')" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-regular fa-bookmark mr-1"></i> Save
+                        </button>
+                        <button onclick="shareArticle()" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-solid fa-share-nodes mr-1"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Article Banner Image -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 mb-12">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-pearl-border aspect-[21/9] bg-sapphire-dark relative cursor-pointer" onclick="openLightbox('images/cobbleway-hero.jpg', 'Salzburg Cathedral Market Square (Domplatz)')">
+                <img src="images/cobbleway-hero.jpg" 
+                     alt="Historic European Christmas Market illuminated at night" 
+                     class="w-full h-full object-cover">
+                <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-sapphire-dark/85 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-white text-xs">
+                    <i class="fa-solid fa-camera mr-1.5 text-gold"></i> Salzburg Cathedral Market Square (Domplatz) illuminated at twilight
+                </div>
+            </div>
+        </div>
+
+        <!-- Article Main Content Container -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Sticky Table of Contents Sidebar -->
+                <aside class="hidden lg:block lg:col-span-4">
+                    <div class="sticky top-28 bg-white p-6 rounded-2xl border border-pearl-border shadow-sm text-xs">
+                        <h4 class="font-serif text-base font-bold text-sapphire mb-4 border-b border-pearl-border pb-2">In This Dispatch</h4>
+                        <nav class="space-y-2 text-navy-muted">
+                            <a href="#quick-comparison" class="block hover:text-gold transition-colors py-1 font-semibold text-sapphire">1. Quick Comparison Table</a>
+                            <a href="#salzburg" class="block hover:text-gold transition-colors py-1">2. Salzburg, Austria</a>
+                            <a href="#budapest" class="block hover:text-gold transition-colors py-1">3. Budapest, Hungary</a>
+                            <a href="#strasbourg" class="block hover:text-gold transition-colors py-1">4. Strasbourg & Colmar</a>
+                            <a href="#prague" class="block hover:text-gold transition-colors py-1">5. Prague, Czechia</a>
+                            <a href="#vienna" class="block hover:text-gold transition-colors py-1">6. Vienna, Austria</a>
+                            <a href="#cologne" class="block hover:text-gold transition-colors py-1">7. Cologne, Germany</a>
+                            <a href="#tallinn" class="block hover:text-gold transition-colors py-1">8. Tallinn, Estonia</a>
+                            <a href="#nuremberg" class="block hover:text-gold transition-colors py-1">9. Nuremberg, Germany</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Article Body Column -->
+                <div class="lg:col-span-8 space-y-10">
+                    
+                    <!-- Intro Paragraphs -->
+                    <div class="prose max-w-none text-navy text-base sm:text-lg leading-relaxed space-y-6">
+                        <p class="font-serif text-xl sm:text-2xl text-sapphire leading-relaxed italic border-l-4 border-gold pl-5 py-1">
+                            "There is a precise moment in late November when European old towns transform: the tang of woodsmoke replaces autumn rain, copper cauldrons of mulled wine begin to hum, and cobblestone lanes fill with timber stalls."
+                        </p>
+                        <p>
+                            Navigating Europe’s advent season requires careful timing. While commercial winter fairs have multiplied in recent years, the continent’s most enchanting markets remain anchored in centuries of genuine craft and culinary tradition.
+                        </p>
+                        <p>
+                            Below, our editorial team presents the definitive guide to eight historic advent markets for the <strong>2026 season</strong>, complete with exact operating dates, specialty dishes, and practical logistics to help you avoid peak crowds.
+                        </p>
+                    </div>
+
+                    <!-- INTERACTIVE COMPARISON TABLE SECTION -->
+                    <section id="quick-comparison" class="bg-white rounded-2xl p-6 border border-pearl-border shadow-sm my-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-sapphire">2026 Market Quick-Comparison</h3>
+                                <p class="text-xs text-navy-muted">Dates, highlights, and culinary recommendations</p>
+                            </div>
+                            <span class="text-[11px] text-gold font-bold uppercase tracking-wider"><i class="fa-solid fa-arrows-left-right mr-1"></i> Scrollable</span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse min-w-[550px]">
+                                <thead>
+                                    <tr class="bg-pearl border-b border-pearl-border text-sapphire font-bold uppercase tracking-wider">
+                                        <th class="py-3.5 px-3">City / Market</th>
+                                        <th class="py-3.5 px-3">2026 Dates</th>
+                                        <th class="py-3.5 px-3">Best For</th>
+                                        <th class="py-3.5 px-3">Signature Treat</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-pearl-border">
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Salzburg, Austria</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Nov 19 – Jan 1</td>
+                                        <td class="py-3.5 px-3">Choral Music & Alpine Scenery</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Hot Jagatee & Bauernkrapfen</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Budapest, Hungary</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Nov 13 – Jan 1</td>
+                                        <td class="py-3.5 px-3">Light Projections & Ice Rink</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Flódni Cake & Chimney Cake</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Strasbourg & Colmar</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Late Nov – Dec 31</td>
+                                        <td class="py-3.5 px-3">Fairytale Timber Framing</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">White Mulled Riesling & Bredela</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Prague, Czechia</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Nov 28 – Jan 6</td>
+                                        <td class="py-3.5 px-3">Gothic Atmosphere & Nativity</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Trdelník & Svařák Wine</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Vienna, Austria</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Nov 6 – Jan 6</td>
+                                        <td class="py-3.5 px-3">Imperial Splendor & Romance</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Kaiserschmarrn & Punch Mugs</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Cologne, Germany</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Nov 16 – Dec 23</td>
+                                        <td class="py-3.5 px-3">Cathedral View & Glassblowers</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Feuerzangenbowle & Reibekuchen</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Tallinn, Estonia</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Tradition since 1441</td>
+                                        <td class="py-3.5 px-3">Medieval Snowscape & Heritage</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Estonian Glögi & Gingerbread</td>
+                                    </tr>
+                                    <tr class="hover:bg-pearl-dark/50 transition-colors">
+                                        <td class="py-3.5 px-3 font-semibold text-sapphire">Nuremberg, Germany</td>
+                                        <td class="py-3.5 px-3 text-gold font-bold">Nov 27 – Dec 24</td>
+                                        <td class="py-3.5 px-3">Traditional Handcrafted Crafts</td>
+                                        <td class="py-3.5 px-3 text-navy-muted">Elisenlebkuchen & Sausages</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- DETAILED CITY SECTIONS -->
+                    
+                    <!-- City 1: Salzburg -->
+                    <section id="salzburg" class="space-y-4 pt-6 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">1. Salzburg, Austria (Domplatz & Residenzplatz)</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Nov 19, 2026 – Jan 1, 2027</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/salzburg-market.jpg', 'Salzburg Christkindlmarkt at Cathedral Square')">
+                            <img src="images/salzburg-market.jpg" alt="Salzburg Christmas Market" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Overlooked by the illuminated Hohensalzburg Fortress, the <em>Salzburger Christkindlmarkt</em> is among the world’s oldest advent gatherings. Its origins date back to the 15th century when local craftspeople gathered beneath the cathedral spires.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Hot <em>Jagatee</em> (black tea spiced with rum), warm <em>Bauernkrapfen</em> topped with sauerkraut or plum jam, and roasted chestnuts.
+                        </p>
+                    </section>
+
+                    <!-- City 2: Budapest -->
+                    <section id="budapest" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">2. Advent Bazilika, Budapest, Hungary</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Nov 13, 2026 – Jan 1, 2027</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/budapest-basilica.jpg', 'St Stephen Basilica Light Mapping')">
+                            <img src="images/budapest-basilica.jpg" alt="Budapest St Stephen Basilica Market" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Voted repeatedly among Europe’s finest advent fairs, Budapest’s market in St. Stephen’s Square combines grand neoclassical architecture with 3D light mapping shows projected across the basilica facade every 30 minutes after twilight.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Traditional Jewish-Hungarian <em>Flódni</em> cake (layered apple, walnut, poppy seed, and plum jam) and steaming cinnamon chimney cakes (<em>Kürtőskalács</em>).
+                        </p>
+                    </section>
+
+                    <!-- City 3: Strasbourg & Colmar (Complete single version) -->
+                    <section id="strasbourg" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">3. Strasbourg & Colmar, Alsace, France</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Late Nov – Dec 31, 2026</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/strasbourg-colmar.jpg', 'Strasbourg Place Broglie Market')">
+                            <img src="images/strasbourg-colmar.jpg" alt="Strasbourg Alsatian Market" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Self-proclaimed "Capital of Christmas," Strasbourg’s <em>Christkindelsmärik</em> has taken over Place Broglie since 1570. Combine it with nearby Colmar (30 mins by train) for canal-side half-timbered houses draped in pine boughs and glowing lanterns.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Warm Alsatian white mulled wine (made with local Riesling) and spiced <em>Bredela</em> butter biscuits.
+                        </p>
+                    </section>
+
+                    <!-- City 4: Prague (Complete single version) -->
+                    <section id="prague" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">4. Prague, Czech Republic (Old Town Square)</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Nov 28, 2026 – Jan 6, 2027</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/prague-square.jpg', 'Prague Old Town Square Spire')">
+                            <img src="images/prague-square.jpg" alt="Prague Gothic Market Square" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Set between the gothic towers of Týn Church and the Astronomical Clock, Prague’s Old Town Square market offers one of the most dramatic gothic skylines in Europe. A giant spruce tree cut from the Liberec mountains anchors the square.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Spit-roasted ham (<em>Pražská šunka</em>), garlic-rubbed <em>Langoš</em>, and hot spiced honey wine (<em>Medovina</em>).
+                        </p>
+                    </section>
+
+                    <!-- City 5: Vienna -->
+                    <section id="vienna" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">5. Vienna, Austria (Rathausplatz & Spittelberg)</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Nov 6, 2026 – Jan 6, 2027</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/vienna-rathausplatz.jpg', 'Vienna Rathausplatz Advent Lights')">
+                            <img src="images/vienna-rathausplatz.jpg" alt="Vienna City Hall Market" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Vienna turns into a city of lights with over a dozen distinct advent villages. The grandest sits in front of the neo-Gothic City Hall (Rathaus), featuring romantic ice-skating pathways winding through the illuminated city park.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Freshly torn <em>Kaiserschmarrn</em> pancakes with plum roast, and festive spiced punch served in collectible ceramic boot mugs.
+                        </p>
+                    </section>
+
+                    <!-- City 6: Cologne -->
+                    <section id="cologne" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">6. Cologne, Germany (Cathedral Market)</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Nov 16 – Dec 23, 2026</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/cologne-cathedral.jpg', 'Cologne Cathedral Market Canopy')">
+                            <img src="images/cologne-cathedral.jpg" alt="Cologne Cathedral Advent Stalls" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Situated directly beneath the spires of UNESCO-listed Cologne Cathedral, this market features a canopy of over 50,000 starry LED lights radiating from a central stage of traditional glassblowers and woodcarvers.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> <em>Feuerzangenbowle</em> (rum-soaked sugar loaf set on fire over mulled wine) and crispy potato pancakes (<em>Reibekuchen</em>) with apple sauce.
+                        </p>
+                    </section>
+
+                    <!-- City 7: Tallinn -->
+                    <section id="tallinn" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">7. Tallinn, Estonia (Town Hall Square)</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Tradition since 1441</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/tallinn-square.jpg', 'Tallinn Medieval Old Town Snowscape')">
+                            <img src="images/tallinn-square.jpg" alt="Tallinn Estonia Medieval Square" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Tallinn claims to have erected Europe’s very first public Christmas tree in Town Hall Square back in 1441. Wrapped in medieval stone walls, Tallinn’s market feels like stepping into a Nordic fairytale book.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Nordic <em>Glögi</em> spiked with Vana Tallinn liqueur, Estonian blood sausage with lingonberry jam, and marzipan treats.
+                        </p>
+                    </section>
+
+                    <!-- City 8: Nuremberg -->
+                    <section id="nuremberg" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h2 class="font-serif text-2xl font-bold text-sapphire">8. Nuremberg, Germany (Christkindlesmarkt)</h2>
+                            <span class="bg-gold/15 text-gold-hover text-xs font-bold px-3.5 py-1 rounded-full border border-gold/30">Nov 27 – Dec 24, 2026</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/nuremberg-market.jpg', 'Nuremberg Christkindlesmarkt Craft Stalls')">
+                            <img src="images/nuremberg-market.jpg" alt="Nuremberg German Craft Market" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-navy leading-relaxed">
+                            Strictly governed by traditional craft rules, Nuremberg’s market forbids mass-produced plastic toys. Wooden stalls are draped in red-and-white cloth, selling authentic flourless <em>Nürnberger Elisenlebkuchen</em> gingerbread.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>What to Eat & Drink:</strong> Three original Nuremberg grilled sausages in a bread roll (<em>Drei im Weckla</em>) and aromatic <em>Elisenlebkuchen</em>.
+                        </p>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Articles Section -->
+        <section class="bg-pearl-dark border-t border-pearl-border py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-baseline justify-between mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-gold uppercase tracking-widest block mb-1">Keep Exploring</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sapphire">Related European Travel Guides</h3>
+                    </div>
+                    <a href="index.html" class="text-xs font-bold text-gold hover:underline">View All Dispatches &rarr;</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/monschau-germany.jpg" alt="German villages" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">Hidden Places</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="index.html#hidden-places">Hidden Places in Germany You've Never Heard Of</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Timber-framed hamlets and valley keeps far off the tourist track.</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/italy-best-time.jpg" alt="Italy seasons" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-sapphire uppercase tracking-wider">Travel Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="best-time-to-visit-europe.html">Best Time to Visit Europe: Season-by-Season</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Crowd calendars, weather patterns, and off-season windows.</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/vienna-city-guide.jpg" alt="Vienna city" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">City Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="index.html#city-guides">Vienna Travel Guide: Where to Eat, Stay & Wander</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Historic cafés, museum quarters, and local wine taverns.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NEWSLETTER SIGNUP BOX -->
+    <section id="newsletter-section" class="bg-sapphire text-pearl py-16 border-t border-sapphire-light relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-gold/20 text-gold-accent border border-gold/30 text-xs font-bold uppercase tracking-widest mb-4">
+                <i class="fa-regular fa-paper-plane"></i> <span>The Weekly Wanderlust</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4 text-white">Curated European Dispatches</h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Join 45,000+ travelers receiving our Friday morning journal letter. No tourism board junkets—just real regional notes and seasonal guides.
+            </p>
+
+            <form onsubmit="handleNewsletterSubmit(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" required placeholder="Enter your email address..." class="flex-grow px-4 py-3.5 bg-sapphire-dark text-white placeholder-slate-400 rounded-xl border border-sapphire-light focus:outline-none focus:border-gold text-sm">
+                <button type="submit" class="px-7 py-3.5 bg-gold hover:bg-gold-hover text-sapphire-dark text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-lg flex-shrink-0">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-3">Unsubscribe anytime. We respect your inbox privacy.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-sapphire-dark text-slate-400 text-xs py-16 border-t border-sapphire-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+            
+            <div class="md:col-span-4 space-y-4">
+                <a href="index.html" class="block">
+                    <span class="font-serif text-2xl font-bold text-white tracking-tight">Cobbleway</span>
+                    <span class="block text-[9px] uppercase tracking-[0.3em] text-gold font-bold">European Travel Journal</span>
+                </a>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                    An independent, evergreen publication exploring Europe's historic towns, seasonal rhythms, and overlooked countryside since 2018.
+                </p>
+                <div class="flex items-center space-x-3 text-slate-300 pt-2">
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Instagram...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to X / Twitter...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Pinterest...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Destinations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Germany & Austria</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Italy & South</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">France & West</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Nordics & Baltics</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="article.html" class="hover:text-gold transition-colors">Seasonal Guides</a></li>
+                        <li><a href="index.html#hidden-places" class="hover:text-gold transition-colors">Hidden Places</a></li>
+                        <li><a href="index.html#city-guides" class="hover:text-gold transition-colors">City Guides</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Rail Itineraries</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Journal Info</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="about.html" class="hover:text-gold transition-colors">Editorial Ethics</a></li>
+                        <li><a href="contact.html" class="hover:text-gold transition-colors">Contact Press</a></li>
+                        <li><a href="team.html" class="hover:text-gold transition-colors">Editorial Team</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="privacy.html" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Terms loaded')" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Cookie settings updated')" class="hover:text-gold transition-colors">Cookie Preferences</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mt-12 border-t border-sapphire-light/30 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
+            <p>&copy; 2026 Cobbleway Travel Journal. All rights reserved.</p>
+            <p class="mt-2 sm:mt-0 italic">Designed with European editorial tradition.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        function openLightbox(imgUrl, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = imgUrl;
+            document.getElementById('lightbox-caption').innerText = caption;
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                document.getElementById('search-input').focus();
+            } else {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-sapphire-dark text-pearl text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-gold/40 flex items-center space-x-2 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function bookmarkArticle(title) {
+            showToast(`Saved "${title}" to your offline journal.`);
+        }
+
+        function shareArticle() {
+            showToast("Article link copied to clipboard!");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            showToast("Subscribed to The Weekly Wanderlust!");
+            e.target.reset();
+        }
+
+        // Reading progress calculation
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('reading-progress').style.width = scrolled + '%';
+        });
+    </script>
+</body>
+</html>

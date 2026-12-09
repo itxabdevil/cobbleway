@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prague Travel Guide: Castle, Old Town & Day Trips — Cobbleway</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="A practical Prague travel guide covering how many days to spend, Prague Castle and Old Town essentials, where to eat and stay, and the best day trips from the city.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sapphire: {
+                            DEFAULT: '#0F2537',
+                            dark: '#081420',
+                            light: '#1B3B54',
+                            soft: '#EAF1F7'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            hover: '#B89524',
+                            light: '#FDF8E8',
+                            accent: '#F3D268'
+                        },
+                        pearl: {
+                            DEFAULT: '#F7FAFC',
+                            dark: '#EEF4F8',
+                            border: '#D5E2EC'
+                        },
+                        navy: {
+                            DEFAULT: '#08121E',
+                            muted: '#4A5D6E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F7FAFC; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B89524; }
+    </style>
+</head>
+<body class="bg-pearl text-navy font-sans antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+<!-- Toast Notification Overlay -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-sapphire-dark/95 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-pearl-dark rounded-2xl overflow-hidden shadow-2xl border border-gold/30">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-sapphire-dark/80 text-white hover:text-gold rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="aspect-[16/9] bg-black">
+                <img id="lightbox-img" src="" alt="Expanded View" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 bg-sapphire-dark text-pearl text-xs flex justify-between items-center">
+                <span id="lightbox-caption" class="font-serif text-sm italic text-gold-accent"></span>
+                <span class="text-slate-300">Cobbleway Archive</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="fixed inset-0 bg-sapphire-dark/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-start justify-center pt-20 px-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative border border-pearl-border">
+            <button onclick="toggleSearchModal()" class="absolute top-6 right-6 text-navy-muted hover:text-sapphire text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold mb-1 block">Journal Search</span>
+            <h3 class="font-serif text-2xl font-bold text-sapphire mb-4">Search Dispatches & City Guides</h3>
+            <div class="relative mb-6">
+                <input type="text" id="search-input" placeholder="Search cities, regions, markets (e.g., Vienna, Black Forest)..." class="w-full pl-11 pr-4 py-3 bg-pearl rounded-xl border border-pearl-border focus:outline-none focus:border-gold font-serif text-lg text-sapphire">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-slate-400"></i>
+            </div>
+            <div class="border-t border-pearl-border pt-4">
+                <p class="text-[11px] font-bold text-navy-muted uppercase tracking-wider mb-3">Trending Topics</p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="article.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Christmas Markets 2026</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Black Forest Germany</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Month-by-Month Italy</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Vienna Coffeehouses</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MAIN NAVIGATION HEADER -->
+<header class="sticky top-0 z-40 bg-pearl/95 backdrop-blur-md border-b border-pearl-border transition-all duration-200">
+        <!-- Top Announcement Bar -->
+        <div class="bg-sapphire text-pearl py-2 px-4 text-xs font-medium tracking-wide border-b border-sapphire-light/30">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-slate-300">Winter 2026 Issue Live:</span>
+                    <a href="article.html" class="underline hover:text-gold transition-colors font-semibold">The 8 Best Christmas Markets in Europe</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-[11px] text-slate-300">
+                    <span><i class="fa-regular fa-compass mr-1 text-gold"></i> Verified On-Location Journalism</span>
+                    <span><i class="fa-solid fa-globe mr-1 text-gold"></i> 38 European Regions Covered</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileNav()" class="md:hidden text-sapphire hover:text-gold p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Header -->
+                <a href="index.html" class="flex flex-col items-center md:items-start group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-sapphire group-hover:text-gold transition-colors">
+                        Cobbleway
+                    </span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-gold -mt-1 group-hover:text-sapphire transition-colors">
+                        European Travel Journal
+                    </span>
+                </a>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-widest text-sapphire">
+                    <a href="index.html" class="hover:text-gold transition-colors py-1">Home</a>
+                    <div class="relative group py-1">
+                        <a href="index.html" class="hover:text-gold transition-colors flex items-center">
+                            Destinations <i class="fa-solid fa-chevron-down text-[9px] ml-1.5 text-gold"></i>
+                        </a>
+                        <div class="absolute top-full left-0 w-52 bg-white border border-pearl-border shadow-2xl rounded-xl py-3 hidden group-hover:block transition-all opacity-0 group-hover:opacity-100">
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Germany & Austria</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Italy & Mediterranean</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">France & Western Europe</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Nordics & Baltic States</a>
+                        </div>
+                    </div>
+                    <a href="article.html" class="hover:text-gold transition-colors py-1">Seasonal Guides</a>
+                    <a href="index.html#hidden-places" class="hover:text-gold transition-colors py-1">Hidden Places</a>
+                    <a href="index.html#city-guides" class="hover:text-gold transition-colors py-1">City Guides</a>
+                    <a href="about.html" class="hover:text-gold transition-colors py-1">About</a>
+                </div>
+
+                <!-- Header Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSearchModal()" class="p-2.5 text-sapphire hover:text-gold transition-colors rounded-full hover:bg-pearl-dark" title="Search Journal">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <a href="#newsletter-section" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-sapphire text-gold hover:bg-gold hover:text-sapphire transition-all duration-300 text-xs font-bold tracking-widest uppercase shadow-md">
+                        Subscribe
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden border-t border-pearl-border py-4 px-2 space-y-3">
+                <a href="index.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Home</a>
+                <a href="article.html" class="block py-2 px-3 text-xs font-bold uppercase text-gold hover:bg-pearl rounded-lg"><i class="fa-solid fa-star text-xs mr-2"></i> Seasonal: Christmas Markets 2026</a>
+                <a href="index.html#hidden-places" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Hidden Places</a>
+                <a href="index.html#city-guides" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">City Guides</a>
+                <a href="about.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">About & Manifesto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow">
+        <div class="sticky top-20 z-30 w-full bg-pearl-border h-1">
+            <div id="reading-progress" class="bg-gold h-1 w-0 transition-all duration-150"></div>
+        </div>
+
+        <header class="bg-pearl-dark border-b border-pearl-border pt-8 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <nav class="flex items-center space-x-2 text-xs text-navy-muted mb-6">
+                    <a href="index.html" class="hover:text-gold">Home</a>
+                    <span>/</span>
+                    <a href="index.html#city-guides" class="hover:text-gold">City Guides</a>
+                    <span>/</span>
+                    <span class="text-sapphire font-semibold">Prague</span>
+                </nav>
+
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="bg-gold text-sapphire-dark text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">City Guide</span>
+                    <span class="text-xs text-navy-muted font-medium"><i class="fa-regular fa-calendar mr-1"></i> Updated Nov 2026</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-sapphire leading-[1.12] mb-6">
+                    Prague Travel Guide: Castle, Old Town & Day Trips
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-navy-muted leading-relaxed mb-8">
+                    Gothic spires, a castle complex the size of a small town, and one of Europe's most walkable, affordable historic centers.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-pearl-border text-xs">
+                    <div class="flex items-center space-x-3">
+                        <img src="images/elena-rostova.jpg" alt="Elena Rostova Author Photo" class="w-10 h-10 rounded-full object-cover border border-gold/40 shadow-sm">
+                        <div>
+                            <p class="font-bold text-sapphire">Written by Elena Rostova</p>
+                            <p class="text-navy-muted text-[11px]">Senior European Editor • Updated Nov 8, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-navy-muted">
+                        <span class="flex items-center"><i class="fa-regular fa-clock mr-1.5 text-gold"></i> 9 Min Read</span>
+                        <button onclick="bookmarkArticle('Prague Travel Guide')" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-regular fa-bookmark mr-1"></i> Save
+                        </button>
+                        <button onclick="shareArticle()" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-solid fa-share-nodes mr-1"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 mb-12">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-pearl-border aspect-[21/9] bg-sapphire-dark relative cursor-pointer" onclick="openLightbox('images/prague-square.jpg', 'Prague Old Town skyline')">
+                <img src="images/prague-square.jpg" alt="Prague Old Town Square with spires" class="w-full h-full object-cover">
+                <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-sapphire-dark/85 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-white text-xs">
+                    <i class="fa-solid fa-camera mr-1.5 text-gold"></i> Prague's Old Town Square, framed by Gothic and Baroque spires
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+                <aside class="hidden lg:block lg:col-span-4">
+                    <div class="sticky top-28 bg-white p-6 rounded-2xl border border-pearl-border shadow-sm text-xs">
+                        <h4 class="font-serif text-base font-bold text-sapphire mb-4 border-b border-pearl-border pb-2">In This Guide</h4>
+                        <nav class="space-y-2 text-navy-muted">
+                            <a href="#when-to-go" class="block hover:text-gold transition-colors py-1 font-semibold text-sapphire">1. Best Time to Visit Prague</a>
+                            <a href="#how-many-days" class="block hover:text-gold transition-colors py-1">2. How Many Days Do You Need</a>
+                            <a href="#must-see" class="block hover:text-gold transition-colors py-1">3. Castle & Old Town Essentials</a>
+                            <a href="#where-to-eat" class="block hover:text-gold transition-colors py-1">4. Food, Beer & Where to Eat</a>
+                            <a href="#neighborhoods" class="block hover:text-gold transition-colors py-1">5. Where to Stay</a>
+                            <a href="#getting-around" class="block hover:text-gold transition-colors py-1">6. Getting Around</a>
+                            <a href="#day-trips" class="block hover:text-gold transition-colors py-1">7. Best Day Trips from Prague</a>
+                            <a href="#mistakes" class="block hover:text-gold transition-colors py-1">8. Mistakes First-Timers Make</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <div class="lg:col-span-8 space-y-10">
+
+                    <div class="prose max-w-none text-navy text-base sm:text-lg leading-relaxed space-y-6">
+                        <p class="font-serif text-xl sm:text-2xl text-sapphire leading-relaxed italic border-l-4 border-gold pl-5 py-1">
+                            "Prague doesn't have one angle that captures it — every street corner is a slightly different arrangement of spires, so you stop trying to pick a favorite and just keep walking."
+                        </p>
+                        <p>
+                            Prague's Old Town survived the 20th century almost entirely intact, which is rare in Central Europe — the Gothic towers, Baroque facades and the castle complex overlooking it all are originals, not reconstructions. This <strong>Prague travel guide</strong> covers what's genuinely worth your time: how many days to budget, the castle and Old Town sights that earn the entry fee, where locals actually eat and drink, and the day trips worth leaving the city for.
+                        </p>
+                        <p>
+                            Prague is also one of the most affordable major capitals in Europe, and one of the most walkable — the historic core fits comfortably on foot, which makes it forgiving for a first visit even without much planning.
+                        </p>
+                    </div>
+
+                    <section id="when-to-go" class="space-y-4 pt-6 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Best Time to Visit Prague</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>April–May and September–October</strong> give Prague its best weather with far fewer crowds than summer — mild days, clear light over the Vltava, and shorter queues at the Castle and Charles Bridge. <strong>July–August</strong> brings warm weather but also the heaviest crowds in Old Town Square, where it can feel genuinely overwhelming by midday. <strong>Winter</strong> is cold but atmospheric — Prague's Christmas markets (also covered in our <a href="article.html" class="text-sapphire font-semibold hover:text-gold">Christmas markets guide</a>) run from late November through early January, and snow on the castle rooftops is one of the city's best-known sights.
+                        </p>
+                    </section>
+
+                    <section id="how-many-days" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">How Many Days Do You Need</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Three to four days</strong> is the right amount of time for Prague: one full day for the Castle Complex (it's large enough to take 3–4 hours on its own), one for Old Town and the Jewish Quarter, one for Malá Strana and the riverside, and a half or full day spare for a day trip to Český Krumlov or Kutná Hora. Two days is workable if you're tight on time, but it means picking between the castle and a proper Old Town wander rather than doing both unrushed.
+                        </p>
+                    </section>
+
+                    <section id="must-see" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Castle & Old Town Essentials</h2>
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/prague-square.jpg', 'Prague Old Town Square')">
+                            <img src="images/prague-square.jpg" alt="Prague Old Town Square and Astronomical Clock Tower" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-navy leading-relaxed">
+                            The <strong>Prague Castle Complex</strong> is one of the largest ancient castle complexes in the world — buy the Main Circuit ticket online in advance to skip the worst of the line, and prioritize St. Vitus Cathedral and the Old Royal Palace if you're short on time. <strong>Charles Bridge</strong> is worth crossing at sunrise, before the tour groups arrive; by mid-morning it's shoulder to shoulder. In <strong>Old Town Square</strong>, the Astronomical Clock's hourly show draws a crowd for a reason, and the Church of Our Lady before Týn's twin Gothic spires are one of the city's most photographed sights.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            The <strong>Jewish Quarter (Josefov)</strong> holds some of the best-preserved Jewish heritage sites in Europe, including the Old Jewish Cemetery and six historic synagogues — a single Jewish Town ticket covers them all, and the subject matter calls for a quieter, more respectful visit than the rest of Old Town.
+                        </p>
+                    </section>
+
+                    <section id="where-to-eat" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Food, Beer & Where to Eat</h2>
+                        <p class="text-navy leading-relaxed">
+                            Czech food runs hearty: <em>svíčková</em> (marinated beef in cream sauce with bread dumplings), <em>guláš</em>, and <em>vepřo knedlo zelo</em> (roast pork with dumplings and sauerkraut) are the dishes to order at a proper <em>hospoda</em> rather than the tourist-menu restaurants ringing Old Town Square. Beer is central to the culture rather than incidental to it — Czechia is consistently ranked the world's top beer-consuming country, and a half-liter at a local pub often costs less than bottled water. <em>Trdelník</em>, the cinnamon-sugar pastry sold on every corner near Charles Bridge, is a modern street-food add-on rather than a traditional Czech dish — fun to try once, not a must.
+                        </p>
+                    </section>
+
+                    <section id="neighborhoods" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Where to Stay</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Old Town / Jewish Quarter</strong> — the most walkable base, closest to the main sights, but also the most expensive and touristy. <strong>Malá Strana</strong>, across the river beneath the castle, is quieter and more local while staying an easy walk from everything. <strong>Vinohrady</strong>, a residential district a short tram ride out, trades some convenience for better local restaurants and cafés and noticeably lower prices. First-timers generally do best in Old Town or Malá Strana; repeat visitors tend to prefer Vinohrady.
+                        </p>
+                    </section>
+
+                    <section id="getting-around" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Getting Around</h2>
+                        <p class="text-navy leading-relaxed">
+                            Prague's historic center is compact enough to cover mostly on foot. For longer hops, the metro, tram, and bus network is cheap and efficient — buy a timed ticket (30 minutes to 3 days) from a kiosk, machine, or transit app, and validate it in the yellow machines on board or at station entrances; an unvalidated ticket is treated as no ticket at all. From the airport, the official airport bus to the main train station is the budget option, while Uber is reliable and far cheaper than the unofficial taxis that linger near arrivals.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            For a wider look at how Prague's seasons compare to the rest of the continent, see our <a href="best-time-to-visit-europe.html" class="text-sapphire font-semibold hover:text-gold">season-by-season guide to visiting Europe</a>.
+                        </p>
+                    </section>
+
+                    <section id="day-trips" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Best Day Trips from Prague</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Český Krumlov</strong>, a UNESCO-listed medieval town built around a river bend and its own castle, is Prague's best day trip and genuinely worth the 2.5–3 hour journey each way — go by organized tour if you'd rather not manage the public bus connection. <strong>Kutná Hora</strong>, about an hour away, is a faster option built around the ornate Sedlec Ossuary ("Bone Church") and a well-preserved medieval silver-mining old town.
+                        </p>
+                    </section>
+
+                    <section id="mistakes" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Mistakes First-Timers Make</h2>
+                        <ul class="list-disc pl-5 space-y-2 text-navy leading-relaxed">
+                            <li>Taking an unofficial taxi from a tout at the airport instead of the marked official taxi stand, Uber, or airport bus — overcharging here is a well-known, well-documented scam.</li>
+                            <li>Showing up at Prague Castle or a popular restaurant without a reservation or pre-booked ticket, then losing hours in a queue.</li>
+                            <li>Eating only at the restaurants directly on Old Town Square, which charge tourist prices for watered-down versions of Czech classics.</li>
+                            <li>Exchanging cash at a "0% commission" currency office — the exchange rate itself is usually the real cost; a card or ATM withdrawal is cheaper.</li>
+                            <li>Skipping a ticket validation on the tram or metro — there are no barriers, but inspectors do check, and the fine is real.</li>
+                        </ul>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+
+        <section class="bg-pearl-dark border-t border-pearl-border py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-baseline justify-between mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-gold uppercase tracking-widest block mb-1">Keep Exploring</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sapphire">Related European Travel Guides</h3>
+                    </div>
+                    <a href="index.html" class="text-xs font-bold text-gold hover:underline">View All Dispatches &rarr;</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/italy-best-time.jpg" alt="Rome travel guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">City Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="rome-travel-guide.html">Rome Travel Guide: What to See, Eat & Know Before You Go</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">What's worth queuing for, where locals eat, and first-timer mistakes.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/cobbleway-hero.jpg" alt="Christmas markets" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">Seasonal</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="article.html">The 8 Best Christmas Markets in Europe for 2026</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Historic advent markets across eight European cities.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/vienna-city-guide.jpg" alt="Vienna travel guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">City Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="vienna-travel-guide.html">Vienna Travel Guide: Where to Go, Eat & Stay</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Imperial palaces, coffeehouse culture, and where to stay.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- NEWSLETTER SIGNUP BOX -->
+    <section id="newsletter-section" class="bg-sapphire text-pearl py-16 border-t border-sapphire-light relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-gold/20 text-gold-accent border border-gold/30 text-xs font-bold uppercase tracking-widest mb-4">
+                <i class="fa-regular fa-paper-plane"></i> <span>The Weekly Wanderlust</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4 text-white">Curated European Dispatches</h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Join 45,000+ travelers receiving our Friday morning journal letter. No tourism board junkets—just real regional notes and seasonal guides.
+            </p>
+
+            <form onsubmit="handleNewsletterSubmit(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" required placeholder="Enter your email address..." class="flex-grow px-4 py-3.5 bg-sapphire-dark text-white placeholder-slate-400 rounded-xl border border-sapphire-light focus:outline-none focus:border-gold text-sm">
+                <button type="submit" class="px-7 py-3.5 bg-gold hover:bg-gold-hover text-sapphire-dark text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-lg flex-shrink-0">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-3">Unsubscribe anytime. We respect your inbox privacy.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-sapphire-dark text-slate-400 text-xs py-16 border-t border-sapphire-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+            
+            <div class="md:col-span-4 space-y-4">
+                <a href="index.html" class="block">
+                    <span class="font-serif text-2xl font-bold text-white tracking-tight">Cobbleway</span>
+                    <span class="block text-[9px] uppercase tracking-[0.3em] text-gold font-bold">European Travel Journal</span>
+                </a>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                    An independent, evergreen publication exploring Europe's historic towns, seasonal rhythms, and overlooked countryside since 2018.
+                </p>
+                <div class="flex items-center space-x-3 text-slate-300 pt-2">
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Instagram...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to X / Twitter...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Pinterest...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Destinations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Germany & Austria</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Italy & South</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">France & West</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Nordics & Baltics</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="article.html" class="hover:text-gold transition-colors">Seasonal Guides</a></li>
+                        <li><a href="index.html#hidden-places" class="hover:text-gold transition-colors">Hidden Places</a></li>
+                        <li><a href="index.html#city-guides" class="hover:text-gold transition-colors">City Guides</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Rail Itineraries</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Journal Info</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="about.html" class="hover:text-gold transition-colors">Editorial Ethics</a></li>
+                        <li><a href="contact.html" class="hover:text-gold transition-colors">Contact Press</a></li>
+                        <li><a href="team.html" class="hover:text-gold transition-colors">Editorial Team</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="privacy.html" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Terms loaded')" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Cookie settings updated')" class="hover:text-gold transition-colors">Cookie Preferences</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mt-12 border-t border-sapphire-light/30 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
+            <p>&copy; 2026 Cobbleway Travel Journal. All rights reserved.</p>
+            <p class="mt-2 sm:mt-0 italic">Designed with European editorial tradition.</p>
+        </div>
+    </footer>
+<!-- INTERACTIVE SCRIPTS -->
+    <script>
+        function openLightbox(imgUrl, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = imgUrl;
+            document.getElementById('lightbox-caption').innerText = caption;
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                document.getElementById('search-input').focus();
+            } else {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-sapphire-dark text-pearl text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-gold/40 flex items-center space-x-2 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function bookmarkArticle(title) {
+            showToast(`Saved "${title}" to your offline journal.`);
+        }
+
+        function shareArticle() {
+            showToast("Article link copied to clipboard!");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            showToast("Subscribed to The Weekly Wanderlust!");
+            e.target.reset();
+        }
+
+        // Reading progress calculation
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('reading-progress').style.width = scrolled + '%';
+        });
+    </script>
+</body>
+</html>

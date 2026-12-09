@@ -1,0 +1,511 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guarda: Engadin's Sgraffito-Painted Mountain Haven — Cobbleway</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Guarda, Switzerland — a protected Romansh-speaking Engadin village famous for sgraffito facades, heritage preservation, and access to the Swiss National Park.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sapphire: {
+                            DEFAULT: '#0F2537',
+                            dark: '#081420',
+                            light: '#1B3B54',
+                            soft: '#EAF1F7'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            hover: '#B89524',
+                            light: '#FDF8E8',
+                            accent: '#F3D268'
+                        },
+                        pearl: {
+                            DEFAULT: '#F7FAFC',
+                            dark: '#EEF4F8',
+                            border: '#D5E2EC'
+                        },
+                        navy: {
+                            DEFAULT: '#08121E',
+                            muted: '#4A5D6E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F7FAFC; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B89524; }
+    </style>
+</head><body class="bg-pearl text-navy font-sans antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+<!-- Toast Notification Overlay -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-sapphire-dark/95 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-pearl-dark rounded-2xl overflow-hidden shadow-2xl border border-gold/30">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-sapphire-dark/80 text-white hover:text-gold rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="aspect-[16/9] bg-black">
+                <img id="lightbox-img" src="" alt="Expanded View" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 bg-sapphire-dark text-pearl text-xs flex justify-between items-center">
+                <span id="lightbox-caption" class="font-serif text-sm italic text-gold-accent"></span>
+                <span class="text-slate-300">Cobbleway Archive</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="fixed inset-0 bg-sapphire-dark/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-start justify-center pt-20 px-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative border border-pearl-border">
+            <button onclick="toggleSearchModal()" class="absolute top-6 right-6 text-navy-muted hover:text-sapphire text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold mb-1 block">Journal Search</span>
+            <h3 class="font-serif text-2xl font-bold text-sapphire mb-4">Search Dispatches & City Guides</h3>
+            <div class="relative mb-6">
+                <input type="text" id="search-input" placeholder="Search cities, regions, markets (e.g., Vienna, Black Forest)..." class="w-full pl-11 pr-4 py-3 bg-pearl rounded-xl border border-pearl-border focus:outline-none focus:border-gold font-serif text-lg text-sapphire">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-slate-400"></i>
+            </div>
+            <div class="border-t border-pearl-border pt-4">
+                <p class="text-[11px] font-bold text-navy-muted uppercase tracking-wider mb-3">Trending Topics</p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="article.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Christmas Markets 2026</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Black Forest Germany</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Month-by-Month Italy</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Vienna Coffeehouses</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MAIN NAVIGATION HEADER -->
+<header class="sticky top-0 z-40 bg-pearl/95 backdrop-blur-md border-b border-pearl-border transition-all duration-200">
+        <!-- Top Announcement Bar -->
+        <div class="bg-sapphire text-pearl py-2 px-4 text-xs font-medium tracking-wide border-b border-sapphire-light/30">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-slate-300">Winter 2026 Issue Live:</span>
+                    <a href="article.html" class="underline hover:text-gold transition-colors font-semibold">The 8 Best Christmas Markets in Europe</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-[11px] text-slate-300">
+                    <span><i class="fa-regular fa-compass mr-1 text-gold"></i> Verified On-Location Journalism</span>
+                    <span><i class="fa-solid fa-globe mr-1 text-gold"></i> 38 European Regions Covered</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileNav()" class="md:hidden text-sapphire hover:text-gold p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Header -->
+                <a href="index.html" class="flex flex-col items-center md:items-start group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-sapphire group-hover:text-gold transition-colors">
+                        Cobbleway
+                    </span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-gold -mt-1 group-hover:text-sapphire transition-colors">
+                        European Travel Journal
+                    </span>
+                </a>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-widest text-sapphire">
+                    <a href="index.html" class="hover:text-gold transition-colors py-1">Home</a>
+                    <div class="relative group py-1">
+                        <a href="index.html" class="hover:text-gold transition-colors flex items-center">
+                            Destinations <i class="fa-solid fa-chevron-down text-[9px] ml-1.5 text-gold"></i>
+                        </a>
+                        <div class="absolute top-full left-0 w-52 bg-white border border-pearl-border shadow-2xl rounded-xl py-3 hidden group-hover:block transition-all opacity-0 group-hover:opacity-100">
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Germany & Austria</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Italy & Mediterranean</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">France & Western Europe</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Nordics & Baltic States</a>
+                        </div>
+                    </div>
+                    <a href="article.html" class="hover:text-gold transition-colors py-1">Seasonal Guides</a>
+                    <a href="index.html#hidden-places" class="hover:text-gold transition-colors py-1">Hidden Places</a>
+                    <a href="index.html#city-guides" class="hover:text-gold transition-colors py-1">City Guides</a>
+                    <a href="about.html" class="hover:text-gold transition-colors py-1">About</a>
+                </div>
+
+                <!-- Header Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSearchModal()" class="p-2.5 text-sapphire hover:text-gold transition-colors rounded-full hover:bg-pearl-dark" title="Search Journal">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <a href="#newsletter-section" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-sapphire text-gold hover:bg-gold hover:text-sapphire transition-all duration-300 text-xs font-bold tracking-widest uppercase shadow-md">
+                        Subscribe
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden border-t border-pearl-border py-4 px-2 space-y-3">
+                <a href="index.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Home</a>
+                <a href="article.html" class="block py-2 px-3 text-xs font-bold uppercase text-gold hover:bg-pearl rounded-lg"><i class="fa-solid fa-star text-xs mr-2"></i> Seasonal: Christmas Markets 2026</a>
+                <a href="index.html#hidden-places" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Hidden Places</a>
+                <a href="index.html#city-guides" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">City Guides</a>
+                <a href="about.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">About & Manifesto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow">        <header class="bg-pearl-dark border-b border-pearl-border pt-8 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <nav class="flex items-center space-x-2 text-xs text-navy-muted mb-6">
+                    <a href="index.html" class="hover:text-gold">Home</a>
+                    <span>/</span>
+                    <a href="index.html#hidden-places" class="hover:text-gold">Hidden Places</a>
+                    <span>/</span>
+                    <span class="text-sapphire font-semibold">Guarda</span>
+                </nav>
+
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="bg-gold text-sapphire-dark text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Hidden Switzerland</span>
+                    <span class="text-xs text-navy-muted font-medium"><i class="fa-regular fa-calendar mr-1"></i> Updated Nov 2026</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-sapphire leading-[1.12] mb-6">
+                    Guarda: Engadin's Sgraffito-Painted Mountain Haven
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-navy-muted leading-relaxed mb-8">
+                    A pristine alpine village where traditional Romansh culture and architecture still thrive.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-pearl-border text-xs">
+                    <div class="flex items-center space-x-3">
+                        <img src="images/elena-rostova.jpg" alt="Elena Rostova Author Photo" class="w-10 h-10 rounded-full object-cover border border-gold/40 shadow-sm">
+                        <div>
+                            <p class="font-bold text-sapphire">Written by Elena Rostova</p>
+                            <p class="text-navy-muted text-[11px]">Senior European Editor • Updated Nov 10, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-navy-muted">
+                        <span class="flex items-center"><i class="fa-regular fa-clock mr-1.5 text-gold"></i> 7 Min Read</span>
+                        <button onclick="bookmarkArticle('Guarda Switzerland')" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-regular fa-bookmark mr-1"></i> Save
+                        </button>
+                        <button onclick="shareArticle()" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-solid fa-share-nodes mr-1"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 mb-12">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-pearl-border aspect-[21/9] bg-sapphire-dark relative cursor-pointer" onclick="openLightbox('images/salzburg-market.jpg', 'Engadin valley mountain scenery near Guarda, Switzerland')">
+                <img src="images/salzburg-market.jpg" alt="Engadin valley mountain scenery near Guarda, Switzerland" class="w-full h-full object-cover">
+                <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-sapphire-dark/85 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-white text-xs">
+                    <i class="fa-solid fa-camera mr-1.5 text-gold"></i> The Engadin valley landscape surrounding Guarda, high in Graubünden canton
+                </div>
+            </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+                <aside class="hidden lg:block lg:col-span-4">
+                    <div class="sticky top-28 bg-white p-6 rounded-2xl border border-pearl-border shadow-sm text-xs">
+                        <h4 class="font-serif text-base font-bold text-sapphire mb-4 border-b border-pearl-border pb-2">In This Guide</h4>
+                        <nav class="space-y-2 text-navy-muted">
+                            <a href="#sgraffito" class="block hover:text-gold transition-colors py-1 font-semibold text-sapphire">1. The Art of Sgraffito</a>
+                            <a href="#romansh" class="block hover:text-gold transition-colors py-1">2. A Living Romansh Village</a>
+                            <a href="#heritage-protection" class="block hover:text-gold transition-colors py-1">3. Why the Village Looks This Way</a>
+                            <a href="#hiking" class="block hover:text-gold transition-colors py-1">4. Hiking the Swiss National Park</a>
+                            <a href="#getting-there" class="block hover:text-gold transition-colors py-1">5. Getting There</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <div class="lg:col-span-8 space-y-10">
+
+                    <div class="prose max-w-none text-navy text-base sm:text-lg leading-relaxed space-y-6">
+                        <p class="font-serif text-xl sm:text-2xl text-sapphire leading-relaxed italic border-l-4 border-gold pl-5 py-1">
+                            "Guarda is one of the last places in Switzerland where you'll hear Romansh spoken as an everyday language, not a heritage exhibit."
+                        </p>
+                        <p>
+                            High in the Engadin valley of eastern Switzerland, Guarda has kept both a language and a craft alive that have largely disappeared elsewhere: Romansh speech and sgraffito-decorated facades, the scratched-plaster patterns that cover nearly every house in the village core. Strict heritage protection and sheer remoteness have done the rest, keeping Guarda free of the resort development that has reshaped much of Alpine Switzerland.
+                        </p>
+                        <p>
+                            This guide covers the sgraffito technique, the village's Romansh culture, how its protected status shapes what you'll see, and the hiking access it offers into the Swiss National Park.
+                        </p>
+                    </div>
+
+                    <section id="sgraffito" class="space-y-4 pt-6 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">The Art of Sgraffito</h2>
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/salzburg-market.jpg', 'Engadin mountain valley, Switzerland')">
+                            <img src="images/salzburg-market.jpg" alt="Engadin valley mountain scenery near Guarda, Switzerland" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-navy leading-relaxed">
+                            A dedicated photo of Guarda itself isn't yet in our archive, so the image above shows the kind of Alpine valley scenery the village sits within — we'll update this guide with Guarda's own streets once we have a verified shot. The village's houses are covered in sgraffito, a technique where a dark undercoat is exposed by scratching patterns into a layer of white lime plaster — geometric borders, sundials, and painted window frames that turn plain stone facades into decorated canvases. Guarda, in the Engadin valley of eastern Switzerland, has one of the most complete collections of this craft left in the country.
+                        </p>
+                    </section>
+
+                    <section id="romansh" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">A Living Romansh Village</h2>
+                        <p class="text-navy leading-relaxed">
+                            Guarda is one of the strongholds of Romansh, Switzerland's fourth national language, spoken by a small and shrinking population concentrated mainly in this corner of Graubünden canton. Street signs, shop names, and local conversation still run in Romansh here — this isn't a museum piece of the language but its last genuinely everyday use in a handful of valley villages.
+                        </p>
+                    </section>
+
+                    <section id="heritage-protection" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Why the Village Looks the Way It Does</h2>
+                        <p class="text-navy leading-relaxed">
+                            Guarda is protected under Switzerland's heritage preservation program (ISOS), which restricts new construction and requires any renovation to match the village's traditional building style. That protection, combined with the village's remoteness, has kept Guarda largely free of the newer chalet development that has reshaped many other Swiss Alpine villages.
+                        </p>
+                    </section>
+
+                    <section id="hiking" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Hiking the Swiss National Park</h2>
+                        <p class="text-navy leading-relaxed">
+                            Guarda sits close to the Swiss National Park, the country's oldest protected wilderness area, with marked trails into high alpine terrain, ibex and chamois sightings, and none of the infrastructure that softens hiking in the more developed resort valleys. It's a serious hiking base, not just a village to photograph from the car park.
+                        </p>
+                    </section>
+
+                    <section id="getting-there" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Getting There</h2>
+                        <p class="text-navy leading-relaxed">
+                            Guarda is reached by a short, steep walk or postbus ride up from Guarda train station on the Engadin rail line, itself reachable from Zurich via Chur in a scenic few hours. No cars are allowed in the village core, which is part of what keeps it quiet. It's an easy detour if you're already traveling through the Engadin toward St. Moritz, and pairs well with the slower, village-focused pace of our <a href="salzburg-alpine-retreats.html" class="text-sapphire font-semibold hover:text-gold">guide to quiet Alpine retreats near Salzburg</a>.
+                        </p>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+
+        <section class="bg-pearl-dark border-t border-pearl-border py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-baseline justify-between mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-gold uppercase tracking-widest block mb-1">Keep Exploring</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sapphire">Related European Travel Guides</h3>
+                    </div>
+                    <a href="index.html" class="text-xs font-bold text-gold hover:underline">View All Dispatches &rarr;</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/italy-best-time.jpg" alt="Hidden gems in Italy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">Hidden Places</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="hidden-gems-italy.html">Hidden Gems in Italy: 7 Places Still Off the Tourist Trail</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Clifftop towns, cave cities, and car-free islands off the map.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/vienna-city-guide.jpg" alt="Vienna travel guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">City Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="vienna-travel-guide.html">Vienna Travel Guide: Where to Go, Eat & Stay</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Imperial palaces, coffeehouse culture, and where to stay.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/italy-best-time.jpg" alt="Best time to visit Europe" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">Travel Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="best-time-to-visit-europe.html">Best Time to Visit Europe: A Season-by-Season Guide</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Weather, crowds, and prices for every season.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- NEWSLETTER SIGNUP BOX -->
+    <section id="newsletter-section" class="bg-sapphire text-pearl py-16 border-t border-sapphire-light relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-gold/20 text-gold-accent border border-gold/30 text-xs font-bold uppercase tracking-widest mb-4">
+                <i class="fa-regular fa-paper-plane"></i> <span>The Weekly Wanderlust</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4 text-white">Curated European Dispatches</h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Join 45,000+ travelers receiving our Friday morning journal letter. No tourism board junkets—just real regional notes and seasonal guides.
+            </p>
+
+            <form onsubmit="handleNewsletterSubmit(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" required placeholder="Enter your email address..." class="flex-grow px-4 py-3.5 bg-sapphire-dark text-white placeholder-slate-400 rounded-xl border border-sapphire-light focus:outline-none focus:border-gold text-sm">
+                <button type="submit" class="px-7 py-3.5 bg-gold hover:bg-gold-hover text-sapphire-dark text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-lg flex-shrink-0">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-3">Unsubscribe anytime. We respect your inbox privacy.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-sapphire-dark text-slate-400 text-xs py-16 border-t border-sapphire-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+            
+            <div class="md:col-span-4 space-y-4">
+                <a href="index.html" class="block">
+                    <span class="font-serif text-2xl font-bold text-white tracking-tight">Cobbleway</span>
+                    <span class="block text-[9px] uppercase tracking-[0.3em] text-gold font-bold">European Travel Journal</span>
+                </a>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                    An independent, evergreen publication exploring Europe's historic towns, seasonal rhythms, and overlooked countryside since 2018.
+                </p>
+                <div class="flex items-center space-x-3 text-slate-300 pt-2">
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Instagram...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to X / Twitter...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Pinterest...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Destinations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Germany & Austria</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Italy & South</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">France & West</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Nordics & Baltics</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="article.html" class="hover:text-gold transition-colors">Seasonal Guides</a></li>
+                        <li><a href="index.html#hidden-places" class="hover:text-gold transition-colors">Hidden Places</a></li>
+                        <li><a href="index.html#city-guides" class="hover:text-gold transition-colors">City Guides</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Rail Itineraries</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Journal Info</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="about.html" class="hover:text-gold transition-colors">Editorial Ethics</a></li>
+                        <li><a href="contact.html" class="hover:text-gold transition-colors">Contact Press</a></li>
+                        <li><a href="team.html" class="hover:text-gold transition-colors">Editorial Team</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="privacy.html" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Terms loaded')" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Cookie settings updated')" class="hover:text-gold transition-colors">Cookie Preferences</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mt-12 border-t border-sapphire-light/30 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
+            <p>&copy; 2026 Cobbleway Travel Journal. All rights reserved.</p>
+            <p class="mt-2 sm:mt-0 italic">Designed with European editorial tradition.</p>
+        </div>
+    </footer>
+<!-- INTERACTIVE SCRIPTS -->
+    <script>
+        function openLightbox(imgUrl, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = imgUrl;
+            document.getElementById('lightbox-caption').innerText = caption;
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                document.getElementById('search-input').focus();
+            } else {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-sapphire-dark text-pearl text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-gold/40 flex items-center space-x-2 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function bookmarkArticle(title) {
+            showToast(`Saved "${title}" to your offline journal.`);
+        }
+
+        function shareArticle() {
+            showToast("Article link copied to clipboard!");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            showToast("Subscribed to The Weekly Wanderlust!");
+            e.target.reset();
+        }
+
+        // Reading progress calculation
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('reading-progress').style.width = scrolled + '%';
+        });
+    </script>
+</body>
+</html>

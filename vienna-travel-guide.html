@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vienna Travel Guide: Where to Go, Eat & Stay — Cobbleway</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="A practical Vienna travel guide to the best time to visit, imperial palaces worth the entry fee, historic coffeehouses, and where to stay in the Austrian capital.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sapphire: {
+                            DEFAULT: '#0F2537',
+                            dark: '#081420',
+                            light: '#1B3B54',
+                            soft: '#EAF1F7'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            hover: '#B89524',
+                            light: '#FDF8E8',
+                            accent: '#F3D268'
+                        },
+                        pearl: {
+                            DEFAULT: '#F7FAFC',
+                            dark: '#EEF4F8',
+                            border: '#D5E2EC'
+                        },
+                        navy: {
+                            DEFAULT: '#08121E',
+                            muted: '#4A5D6E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F7FAFC; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B89524; }
+    </style>
+</head>
+<body class="bg-pearl text-navy font-sans antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+<!-- Toast Notification Overlay -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-sapphire-dark/95 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-pearl-dark rounded-2xl overflow-hidden shadow-2xl border border-gold/30">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-sapphire-dark/80 text-white hover:text-gold rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="aspect-[16/9] bg-black">
+                <img id="lightbox-img" src="" alt="Expanded View" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 bg-sapphire-dark text-pearl text-xs flex justify-between items-center">
+                <span id="lightbox-caption" class="font-serif text-sm italic text-gold-accent"></span>
+                <span class="text-slate-300">Cobbleway Archive</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="fixed inset-0 bg-sapphire-dark/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-start justify-center pt-20 px-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative border border-pearl-border">
+            <button onclick="toggleSearchModal()" class="absolute top-6 right-6 text-navy-muted hover:text-sapphire text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold mb-1 block">Journal Search</span>
+            <h3 class="font-serif text-2xl font-bold text-sapphire mb-4">Search Dispatches & City Guides</h3>
+            <div class="relative mb-6">
+                <input type="text" id="search-input" placeholder="Search cities, regions, markets (e.g., Vienna, Black Forest)..." class="w-full pl-11 pr-4 py-3 bg-pearl rounded-xl border border-pearl-border focus:outline-none focus:border-gold font-serif text-lg text-sapphire">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-slate-400"></i>
+            </div>
+            <div class="border-t border-pearl-border pt-4">
+                <p class="text-[11px] font-bold text-navy-muted uppercase tracking-wider mb-3">Trending Topics</p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="article.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Christmas Markets 2026</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Black Forest Germany</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Month-by-Month Italy</a>
+                    <a href="index.html" class="text-xs bg-pearl hover:bg-gold/10 hover:text-gold border border-pearl-border px-3.5 py-1.5 rounded-full transition-colors">Vienna Coffeehouses</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MAIN NAVIGATION HEADER -->
+<header class="sticky top-0 z-40 bg-pearl/95 backdrop-blur-md border-b border-pearl-border transition-all duration-200">
+        <!-- Top Announcement Bar -->
+        <div class="bg-sapphire text-pearl py-2 px-4 text-xs font-medium tracking-wide border-b border-sapphire-light/30">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-slate-300">Winter 2026 Issue Live:</span>
+                    <a href="article.html" class="underline hover:text-gold transition-colors font-semibold">The 8 Best Christmas Markets in Europe</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-[11px] text-slate-300">
+                    <span><i class="fa-regular fa-compass mr-1 text-gold"></i> Verified On-Location Journalism</span>
+                    <span><i class="fa-solid fa-globe mr-1 text-gold"></i> 38 European Regions Covered</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileNav()" class="md:hidden text-sapphire hover:text-gold p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Header -->
+                <a href="index.html" class="flex flex-col items-center md:items-start group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-sapphire group-hover:text-gold transition-colors">
+                        Cobbleway
+                    </span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-gold -mt-1 group-hover:text-sapphire transition-colors">
+                        European Travel Journal
+                    </span>
+                </a>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-widest text-sapphire">
+                    <a href="index.html" class="hover:text-gold transition-colors py-1">Home</a>
+                    <div class="relative group py-1">
+                        <a href="index.html" class="hover:text-gold transition-colors flex items-center">
+                            Destinations <i class="fa-solid fa-chevron-down text-[9px] ml-1.5 text-gold"></i>
+                        </a>
+                        <div class="absolute top-full left-0 w-52 bg-white border border-pearl-border shadow-2xl rounded-xl py-3 hidden group-hover:block transition-all opacity-0 group-hover:opacity-100">
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Germany & Austria</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Italy & Mediterranean</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">France & Western Europe</a>
+                            <a href="index.html" class="block px-4 py-2 text-xs normal-case font-medium text-navy hover:bg-pearl hover:text-gold">Nordics & Baltic States</a>
+                        </div>
+                    </div>
+                    <a href="article.html" class="hover:text-gold transition-colors py-1">Seasonal Guides</a>
+                    <a href="index.html#hidden-places" class="hover:text-gold transition-colors py-1">Hidden Places</a>
+                    <a href="index.html#city-guides" class="hover:text-gold transition-colors py-1">City Guides</a>
+                    <a href="about.html" class="hover:text-gold transition-colors py-1">About</a>
+                </div>
+
+                <!-- Header Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSearchModal()" class="p-2.5 text-sapphire hover:text-gold transition-colors rounded-full hover:bg-pearl-dark" title="Search Journal">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <a href="#newsletter-section" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-sapphire text-gold hover:bg-gold hover:text-sapphire transition-all duration-300 text-xs font-bold tracking-widest uppercase shadow-md">
+                        Subscribe
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden border-t border-pearl-border py-4 px-2 space-y-3">
+                <a href="index.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Home</a>
+                <a href="article.html" class="block py-2 px-3 text-xs font-bold uppercase text-gold hover:bg-pearl rounded-lg"><i class="fa-solid fa-star text-xs mr-2"></i> Seasonal: Christmas Markets 2026</a>
+                <a href="index.html#hidden-places" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">Hidden Places</a>
+                <a href="index.html#city-guides" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">City Guides</a>
+                <a href="about.html" class="block py-2 px-3 text-xs font-bold uppercase text-sapphire hover:bg-pearl rounded-lg">About & Manifesto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow">
+        <div class="sticky top-20 z-30 w-full bg-pearl-border h-1">
+            <div id="reading-progress" class="bg-gold h-1 w-0 transition-all duration-150"></div>
+        </div>
+
+        <header class="bg-pearl-dark border-b border-pearl-border pt-8 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <nav class="flex items-center space-x-2 text-xs text-navy-muted mb-6">
+                    <a href="index.html" class="hover:text-gold">Home</a>
+                    <span>/</span>
+                    <a href="index.html#city-guides" class="hover:text-gold">City Guides</a>
+                    <span>/</span>
+                    <span class="text-sapphire font-semibold">Vienna</span>
+                </nav>
+
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="bg-gold text-sapphire-dark text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">City Guide</span>
+                    <span class="text-xs text-navy-muted font-medium"><i class="fa-regular fa-calendar mr-1"></i> Updated Nov 2026</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-sapphire leading-[1.12] mb-6">
+                    Vienna Travel Guide: Where to Go, Eat & Stay
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-navy-muted leading-relaxed mb-8">
+                    Imperial palaces, centuries-old coffeehouses, and the neighborhoods that make Austria's capital worth more than a weekend.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-pearl-border text-xs">
+                    <div class="flex items-center space-x-3">
+                        <img src="images/elena-rostova.jpg" alt="Elena Rostova Author Photo" class="w-10 h-10 rounded-full object-cover border border-gold/40 shadow-sm">
+                        <div>
+                            <p class="font-bold text-sapphire">Written by Elena Rostova</p>
+                            <p class="text-navy-muted text-[11px]">Senior European Editor • Updated Nov 5, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-navy-muted">
+                        <span class="flex items-center"><i class="fa-regular fa-clock mr-1.5 text-gold"></i> 9 Min Read</span>
+                        <button onclick="bookmarkArticle('Vienna Travel Guide')" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-regular fa-bookmark mr-1"></i> Save
+                        </button>
+                        <button onclick="shareArticle()" class="hover:text-gold transition-colors flex items-center">
+                            <i class="fa-solid fa-share-nodes mr-1"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 mb-12">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-pearl-border aspect-[21/9] bg-sapphire-dark relative cursor-pointer" onclick="openLightbox('images/vienna-city-guide.jpg', 'Vienna skyline')">
+                <img src="images/vienna-city-guide.jpg" alt="Vienna Austria cityscape" class="w-full h-full object-cover">
+                <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-sapphire-dark/85 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-white text-xs">
+                    <i class="fa-solid fa-camera mr-1.5 text-gold"></i> Vienna's skyline mixes imperial domes with modern towers
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+                <aside class="hidden lg:block lg:col-span-4">
+                    <div class="sticky top-28 bg-white p-6 rounded-2xl border border-pearl-border shadow-sm text-xs">
+                        <h4 class="font-serif text-base font-bold text-sapphire mb-4 border-b border-pearl-border pb-2">In This Guide</h4>
+                        <nav class="space-y-2 text-navy-muted">
+                            <a href="#when-to-go" class="block hover:text-gold transition-colors py-1 font-semibold text-sapphire">1. Best Time to Visit Vienna</a>
+                            <a href="#how-many-days" class="block hover:text-gold transition-colors py-1">2. How Many Days Do You Need</a>
+                            <a href="#must-see" class="block hover:text-gold transition-colors py-1">3. Palaces & Museums Worth It</a>
+                            <a href="#coffeehouses" class="block hover:text-gold transition-colors py-1">4. Coffeehouse Culture</a>
+                            <a href="#where-to-eat" class="block hover:text-gold transition-colors py-1">5. Where to Eat</a>
+                            <a href="#neighborhoods" class="block hover:text-gold transition-colors py-1">6. Where to Stay</a>
+                            <a href="#getting-around" class="block hover:text-gold transition-colors py-1">7. Getting Around</a>
+                            <a href="#day-trips" class="block hover:text-gold transition-colors py-1">8. Best Day Trips from Vienna</a>
+                            <a href="#mistakes" class="block hover:text-gold transition-colors py-1">9. Mistakes First-Timers Make</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <div class="lg:col-span-8 space-y-10">
+
+                    <div class="prose max-w-none text-navy text-base sm:text-lg leading-relaxed space-y-6">
+                        <p class="font-serif text-xl sm:text-2xl text-sapphire leading-relaxed italic border-l-4 border-gold pl-5 py-1">
+                            "Vienna doesn't rush. It's a city built for sitting in a coffeehouse for three hours with one cup and a newspaper, and somehow that's the point."
+                        </p>
+                        <p>
+                            Vienna spent centuries as the seat of the Habsburg Empire, and it still looks and runs like a capital that once governed half of Europe — grand boulevards, opera houses, and palaces built for an empire rather than a mid-sized modern city. This <strong>Vienna travel guide</strong> covers what's actually worth your time on a first visit: when to go, which imperial sights earn their entry fee, where to base yourself, and the easy day trips that round out a longer stay.
+                        </p>
+                        <p>
+                            Unlike Rome or Paris, Vienna isn't overwhelming in scale — the historic center is compact enough to walk end to end in under an hour — which makes it one of the easier European capitals to do properly rather than rushed.
+                        </p>
+                    </div>
+
+                    <section id="when-to-go" class="space-y-4 pt-6 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Best Time to Visit Vienna</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>April–June and September–October</strong> give Vienna's best weather without summer's peak crowds — mild days, blooming gardens at Schönbrunn and Belvedere, and comfortable sightseeing weather. <strong>July–August</strong> brings warm, occasionally hot weather and the Vienna State Opera's summer break, though outdoor festivals (including free opera screenings in front of the Rathaus) pick up the slack. <strong>Winter</strong> is its own reason to visit: Vienna's Christmas markets (late November through December, covered in our <a href="article.html" class="text-sapphire font-semibold hover:text-gold">Christmas markets guide</a>) and the city's grand New Year's concerts make it one of Europe's most atmospheric winter capitals.
+                        </p>
+                    </section>
+
+                    <section id="how-many-days" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">How Many Days Do You Need</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Three to four days</strong> covers Vienna properly: one day for the Hofburg and Innere Stadt on foot, one for Schönbrunn Palace with an afternoon at the Belvedere, one for a coffeehouse crawl plus the Naschmarkt, and a half day spare for a day trip or a second museum. Vienna rewards slower travel more than most capitals — the historic center is compact enough that a rushed overnight stop between Prague and Budapest, which is how a lot of first-timers treat it, genuinely undersells the city.
+                        </p>
+                    </section>
+
+                    <section id="must-see" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Palaces & Museums Worth It</h2>
+                        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100 my-4 cursor-pointer" onclick="openLightbox('images/vienna-rathausplatz.jpg', 'Vienna Rathausplatz')">
+                            <img src="images/vienna-rathausplatz.jpg" alt="Vienna Rathausplatz City Hall" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Schönbrunn Palace</strong>, the Habsburgs' summer residence, is genuinely worth the entry fee — book the Grand Tour in advance online to skip the worst of the queue, and leave an hour for the gardens and Gloriette viewpoint behind the palace. The <strong>Hofburg</strong>, the family's winter residence in the city center, houses the Imperial Apartments and the Sisi Museum. For art, the <strong>Belvedere</strong> holds Klimt's <em>The Kiss</em> and is worth prioritizing over the larger but more generic Kunsthistorisches Museum if you only have time for one.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Skippable for most first-timers:</strong> the Spanish Riding School performances, unless you're specifically interested in classical dressage — tickets are expensive and shows book out weeks ahead. <strong>Underrated instead:</strong> the Albertina, which pairs a strong Impressionist collection with far shorter queues than the Kunsthistorisches, and Prater's Riesenrad ferris wheel at sunset.
+                        </p>
+                    </section>
+
+                    <section id="coffeehouses" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Coffeehouse Culture</h2>
+                        <p class="text-navy leading-relaxed">
+                            Vienna's historic coffeehouses are UNESCO-recognized cultural institutions, not just cafés — ordering a single <em>Melange</em> (Vienna's version of a cappuccino) and sitting for hours with a newspaper is the actual point, not a loophole. <strong>Café Central</strong> and <strong>Café Sacher</strong> (home of the original Sachertorte) are the famous names, though both get crowded with tourists; <strong>Café Hawelka</strong> and <strong>Café Sperl</strong> offer the same old-world atmosphere with a more local crowd.
+                        </p>
+                    </section>
+
+                    <section id="where-to-eat" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Where to Eat</h2>
+                        <p class="text-navy leading-relaxed">
+                            Beyond coffeehouses, Vienna's food culture runs on <em>Beisl</em> — small, traditional taverns serving Austrian comfort food. Order <em>Wiener Schnitzel</em> (veal, not pork, at a proper Beisl), <em>Tafelspitz</em> (boiled beef, a Habsburg-era classic), and <em>Kaiserschmarrn</em> for dessert. The <strong>Naschmarkt</strong>, Vienna's largest market, is excellent for lunch — stalls range from Austrian classics to Middle Eastern and Balkan food reflecting the city's immigrant communities.
+                        </p>
+                    </section>
+
+                    <section id="neighborhoods" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Where to Stay</h2>
+                        <p class="text-navy leading-relaxed">
+                            <strong>Innere Stadt</strong> (1st district) — the historic center, walkable to everything, but the most expensive and touristy. <strong>Neubau</strong> (7th district) — trendy, full of independent boutiques and good coffeehouses, slightly cheaper. <strong>Landstraße</strong> (3rd district, near the Belvedere) — quieter, residential, excellent tram connections. First-timers generally do best in Neubau or just outside the Ringstrasse, close enough to walk into the center.
+                        </p>
+                    </section>
+
+                    <section id="getting-around" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Getting Around</h2>
+                        <p class="text-navy leading-relaxed">
+                            Vienna's public transport — trams, the U-Bahn (metro), and buses — is fast, clean, and runs on an honor system with no ticket barriers; buy a 24, 48, or 72-hour pass if you're moving around a lot, since spot checks carry a real fine. The historic center itself is compact and best explored on foot — most major sights sit within the Ringstrasse, the boulevard ring that replaced the city's old fortification walls.
+                        </p>
+                        <p class="text-navy leading-relaxed">
+                            For a wider look at how Vienna's seasons compare to the rest of the continent, see our <a href="best-time-to-visit-europe.html" class="text-sapphire font-semibold hover:text-gold">season-by-season guide to visiting Europe</a>.
+                        </p>
+                    </section>
+
+                    <section id="day-trips" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Best Day Trips from Vienna</h2>
+                        <p class="text-navy leading-relaxed">
+                            Vienna's train connections make it an easy base for a day outside the city. <strong>Bratislava, Slovakia</strong> is just an hour away and an easy way to add a second country to the trip. The <strong>Wachau Valley</strong>, Austria's wine country along the Danube, suits a slower day of river views and vineyard towns like Dürnstein and Melk. <strong>Salzburg</strong> and <strong>Hallstatt</strong> are each roughly 2.5–3 hours by train — doable as a long day trip, though Hallstatt rewards an overnight stay if your schedule allows it.
+                        </p>
+                    </section>
+
+                    <section id="mistakes" class="space-y-4 pt-8 border-t border-pearl-border">
+                        <h2 class="font-serif text-2xl font-bold text-sapphire">Mistakes First-Timers Make</h2>
+                        <ul class="list-disc pl-5 space-y-2 text-navy leading-relaxed">
+                            <li>Treating Vienna as an overnight stopover between Prague and Budapest — the city rewards at least three days.</li>
+                            <li>Showing up at Schönbrunn Palace without a pre-booked time slot and losing hours in the queue.</li>
+                            <li>Only sitting at the tourist-famous coffeehouses (Central, Sacher) and skipping quieter, equally historic ones like Hawelka or Sperl.</li>
+                            <li>Boarding trams or the U-Bahn without validating a ticket — there are no barriers, but spot checks carry a real fine.</li>
+                            <li>Booking opera or Spanish Riding School tickets at the last minute, when both routinely sell out weeks ahead.</li>
+                        </ul>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+
+        <section class="bg-pearl-dark border-t border-pearl-border py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-baseline justify-between mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-gold uppercase tracking-widest block mb-1">Keep Exploring</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sapphire">Related European Travel Guides</h3>
+                    </div>
+                    <a href="index.html" class="text-xs font-bold text-gold hover:underline">View All Dispatches &rarr;</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/italy-best-time.jpg" alt="Rome travel guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">City Guides</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="rome-travel-guide.html">Rome Travel Guide: What to See, Eat & Know Before You Go</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">What's worth queuing for, where locals eat, and first-timer mistakes.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/cobbleway-hero.jpg" alt="Christmas markets" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">Seasonal</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="article.html">The 8 Best Christmas Markets in Europe for 2026</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Historic advent markets across eight European cities.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-2xl overflow-hidden border border-pearl-border shadow-sm hover:shadow-lg transition-all group">
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img src="images/italy-best-time.jpg" alt="Hidden gems in Italy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-wider">Hidden Places</span>
+                            <h4 class="font-serif font-bold text-lg text-sapphire group-hover:text-gold transition-colors mt-1 mb-2">
+                                <a href="hidden-gems-italy.html">Hidden Gems in Italy: 7 Places Still Off the Tourist Trail</a>
+                            </h4>
+                            <p class="text-xs text-navy-muted line-clamp-2">Clifftop towns, cave cities, and car-free islands off the map.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- NEWSLETTER SIGNUP BOX -->
+    <section id="newsletter-section" class="bg-sapphire text-pearl py-16 border-t border-sapphire-light relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-gold/20 text-gold-accent border border-gold/30 text-xs font-bold uppercase tracking-widest mb-4">
+                <i class="fa-regular fa-paper-plane"></i> <span>The Weekly Wanderlust</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4 text-white">Curated European Dispatches</h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Join 45,000+ travelers receiving our Friday morning journal letter. No tourism board junkets—just real regional notes and seasonal guides.
+            </p>
+
+            <form onsubmit="handleNewsletterSubmit(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" required placeholder="Enter your email address..." class="flex-grow px-4 py-3.5 bg-sapphire-dark text-white placeholder-slate-400 rounded-xl border border-sapphire-light focus:outline-none focus:border-gold text-sm">
+                <button type="submit" class="px-7 py-3.5 bg-gold hover:bg-gold-hover text-sapphire-dark text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-lg flex-shrink-0">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-3">Unsubscribe anytime. We respect your inbox privacy.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-sapphire-dark text-slate-400 text-xs py-16 border-t border-sapphire-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+            
+            <div class="md:col-span-4 space-y-4">
+                <a href="index.html" class="block">
+                    <span class="font-serif text-2xl font-bold text-white tracking-tight">Cobbleway</span>
+                    <span class="block text-[9px] uppercase tracking-[0.3em] text-gold font-bold">European Travel Journal</span>
+                </a>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                    An independent, evergreen publication exploring Europe's historic towns, seasonal rhythms, and overlooked countryside since 2018.
+                </p>
+                <div class="flex items-center space-x-3 text-slate-300 pt-2">
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Instagram...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to X / Twitter...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="javascript:void(0)" onclick="showToast('Connecting to Pinterest...')" class="w-8 h-8 rounded-full bg-sapphire-light hover:bg-gold hover:text-sapphire flex items-center justify-center transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Destinations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Germany & Austria</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Italy & South</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">France & West</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Nordics & Baltics</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="article.html" class="hover:text-gold transition-colors">Seasonal Guides</a></li>
+                        <li><a href="index.html#hidden-places" class="hover:text-gold transition-colors">Hidden Places</a></li>
+                        <li><a href="index.html#city-guides" class="hover:text-gold transition-colors">City Guides</a></li>
+                        <li><a href="index.html" class="hover:text-gold transition-colors">Rail Itineraries</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Journal Info</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="about.html" class="hover:text-gold transition-colors">Editorial Ethics</a></li>
+                        <li><a href="contact.html" class="hover:text-gold transition-colors">Contact Press</a></li>
+                        <li><a href="team.html" class="hover:text-gold transition-colors">Editorial Team</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="privacy.html" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Terms loaded')" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Cookie settings updated')" class="hover:text-gold transition-colors">Cookie Preferences</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mt-12 border-t border-sapphire-light/30 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
+            <p>&copy; 2026 Cobbleway Travel Journal. All rights reserved.</p>
+            <p class="mt-2 sm:mt-0 italic">Designed with European editorial tradition.</p>
+        </div>
+    </footer>
+<!-- INTERACTIVE SCRIPTS -->
+    <script>
+        function openLightbox(imgUrl, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = imgUrl;
+            document.getElementById('lightbox-caption').innerText = caption;
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                document.getElementById('search-input').focus();
+            } else {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-sapphire-dark text-pearl text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-gold/40 flex items-center space-x-2 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function bookmarkArticle(title) {
+            showToast(`Saved "${title}" to your offline journal.`);
+        }
+
+        function shareArticle() {
+            showToast("Article link copied to clipboard!");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            showToast("Subscribed to The Weekly Wanderlust!");
+            e.target.reset();
+        }
+
+        // Reading progress calculation
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('reading-progress').style.width = scrolled + '%';
+        });
+    </script>
+</body>
+</html>

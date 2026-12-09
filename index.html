@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobbleway — European Travel Journal & Destination Guides</title>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F7FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-dark: #0F2537;
+            --bg-darker: #081420;
+            --accent-gold: #D4AF37;
+            --accent-gold-hover: #C5A028;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --text-light: #9CA3AF;
+            --border-color: #E2E8F0;
+            --card-hover: #EEF4F8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .serif-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- STICKY HEADER --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 20px rgba(15, 37, 55, 0.15);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5nr;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #E2E8F0;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .search-btn, .mobile-menu-btn {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #FFFFFF;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            border-color: var(--accent-gold);
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            position: relative;
+            min-height: 540px;
+            background: linear-gradient(135deg, rgba(15, 37, 55, 0.9), rgba(8, 20, 32, 0.85)), url('images/cobbleway-hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: #FFFFFF;
+            padding: 5rem 0;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 0.35rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.75rem, 5vw, 4.25rem);
+            line-height: 1.15;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #CBD5E1;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            max-width: 650px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 0.85rem 2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- SECTION COMMONS --- */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            color: var(--bg-dark);
+            font-weight: 600;
+        }
+
+        .section-title p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .view-all-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .view-all-link:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- ARTICLE CARDS & GRIDS --- */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: var(--bg-surface);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(15, 37, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .article-card:hover .card-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .card-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--bg-dark);
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-radius: 2px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .card-title a:hover {
+            color: var(--accent-gold);
+        }
+
+        .card-excerpt {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+        }
+
+        .card-footer span:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- DESTINATION EXPLORER HUB --- */
+        .destination-hub {
+            background-color: var(--bg-surface);
+            padding: 5rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 320px;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            color: #FFFFFF;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+
+        .destination-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 20, 32, 0.9) 10%, rgba(8, 20, 32, 0.2) 70%);
+            transition: var(--transition);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .destination-card:hover::before {
+            background: linear-gradient(to top, rgba(15, 37, 55, 0.95) 20%, rgba(15, 37, 55, 0.4) 80%);
+        }
+
+        .destination-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .destination-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .destination-content p {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .destination-meta {
+            font-size: 0.8rem;
+            color: #CBD5E1;
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* --- MOST POPULAR SIDEBAR WIDGET SECTION --- */
+        .popular-section {
+            background-color: #EEF4F8;
+            padding: 4rem 0;
+        }
+
+        .popular-wrapper {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(15, 37, 55, 0.04);
+        }
+
+        .popular-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem 3rem;
+        }
+
+        .popular-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .popular-rank {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .popular-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+
+        .popular-info h4 a:hover {
+            color: var(--accent-gold);
+        }
+
+        .popular-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- TRUST / MANIFESTO STRIP --- */
+        .manifesto-strip {
+            background-color: var(--bg-dark);
+            color: #FFFFFF;
+            padding: 5rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .manifesto-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .manifesto-content h2 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .manifesto-content p {
+            font-size: 1.15rem;
+            color: #CBD5E1;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .manifesto-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+        }
+
+        /* --- NEWSLETTER SIGNUP --- */
+        .newsletter-section {
+            background-color: var(--bg-surface);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .newsletter-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #EEF4F8;
+            border: 1px solid var(--border-color);
+            padding: 3rem 2.5rem;
+            border-radius: 6px;
+        }
+
+        .newsletter-box h3 {
+            font-size: 2rem;
+            color: var(--bg-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .newsletter-box p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            background: #FFFFFF;
+            color: var(--text-primary);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-darker);
+            color: #CBD5E1;
+            padding: 4rem 0 2rem;
+            border-top: 2px solid var(--accent-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: #FFFFFF;
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul a {
+            font-size: 0.9rem;
+            color: #9CA3AF;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* --- SEARCH MODAL --- */
+        .search-modal {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(8, 20, 32, 0.85);
+            z-index: 2000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .search-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .search-modal-content {
+            background: var(--bg-surface);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input-wrap input {
+            flex: 1;
+            border: none;
+            font-size: 1.25rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .search-input-wrap input:focus {
+            outline: none;
+        }
+
+        .search-close {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .search-suggestions h5 {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .search-suggestions ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .search-suggestions ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">LARK<span>VEIL</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="index.html#destinations">Destinations</a>
+                <a href="index.html#seasonal">Seasonal Guides</a>
+                <a href="index.html#hidden-places">Hidden Places</a>
+                <a href="index.html#city-guides">City Guides</a>
+                <a href="about.html">About</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-btn" id="openSearchBtn">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    Search
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Right Now in Europe • Winter Edition</span>
+                <h1>The Definitive Guide to Europe’s Most Captivating Journeys</h1>
+                <p>From the medieval towers of Tallinn to the snow-draped plazas of Salzburg, explore masterfully curated travel guides, hidden villages, and timeless cultural itineraries.</p>
+                <a href="best-christmas-markets-europe-2026.html" class="btn">
+                    Read Featured Article
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATION EXPLORER HUB -->
+    <section class="destination-hub" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>European Destination Hub</h2>
+                    <p>Explore editorial guides curated by region and country</p>
+                </div>
+            </div>
+            <div class="destination-grid">
+                <a href="article.html" class="destination-card" style="background-image: url('images/salzburg-market.jpg');">
+                    <div class="destination-content">
+                        <p>Austria</p>
+                        <h3>Salzburg & Vienna</h3>
+                        <div class="destination-meta">
+                            <span>❄️ Best: Nov–Dec</span>
+                            <span>💶 Mid-High</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="article.html" class="destination-card" style="background-image: url('images/budapest-basilica.jpg');">
+                    <div class="destination-content">
+                        <p>Hungary</p>
+                        <h3>Budapest</h3>
+                        <div class="destination-meta">
+                            <span>❄️ Best: Dec–Jan</span>
+                            <span>💶 Moderate</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="article.html" class="destination-card" style="background-image: url('images/strasbourg-colmar.jpg');">
+                    <div class="destination-content">
+                        <p>France</p>
+                        <h3>Alsace & Strasbourg</h3>
+                        <div class="destination-meta">
+                            <span>❄️ Best: Advent</span>
+                            <span>💶 Premium</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="prague-travel-guide.html" class="destination-card" style="background-image: url('images/prague-square.jpg');">
+                    <div class="destination-content">
+                        <p>Czech Republic</p>
+                        <h3>Prague</h3>
+                        <div class="destination-meta">
+                            <span>❄️ Best: Winter</span>
+                            <span>💶 Moderate</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="article.html" class="destination-card" style="background-image: url('images/cologne-cathedral.jpg');">
+                    <div class="destination-content">
+                        <p>Germany</p>
+                        <h3>Cologne & Nuremberg</h3>
+                        <div class="destination-meta">
+                            <span>❄️ Best: Dec</span>
+                            <span>💶 Mid-Range</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="things-to-do-in-tallinn.html" class="destination-card" style="background-image: url('images/tallinn-square.jpg');">
+                    <div class="destination-content">
+                        <p>Estonia</p>
+                        <h3>Tallinn</h3>
+                        <div class="destination-meta">
+                            <span>❄️ Best: Year-Round</span>
+                            <span>💶 Affordable</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="article.html" class="destination-card" style="background-image: url('images/monschau-germany.jpg');">
+                    <div class="destination-content">
+                        <p>Germany</p>
+                        <h3>Monschau Valley</h3>
+                        <div class="destination-meta">
+                            <span>🌿 Best: Spring/Autumn</span>
+                            <span>💶 Budget</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="article.html" class="destination-card" style="background-image: url('images/italy-best-time.jpg');">
+                    <div class="destination-content">
+                        <p>Italy</p>
+                        <h3>Tuscany & Umbria</h3>
+                        <div class="destination-meta">
+                            <span>☀️ Best: May–Oct</span>
+                            <span>💶 Luxury</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED ARTICLES SECTION -->
+    <section class="container" style="padding: 5rem 0;">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Featured Articles</h2>
+                <p>Handpicked deep-dives and authoritative seasonal guides</p>
+            </div>
+        </div>
+        <div class="article-grid">
+            <!-- Article 1 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Seasonal</span>
+                    <a href="best-christmas-markets-europe-2026.html"><img src="images/cobbleway-hero.jpg" alt="Best Christmas Markets in Europe 2026"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">November 2026</span>
+                    <h3 class="card-title"><a href="best-christmas-markets-europe-2026.html">Best Christmas Markets in Europe 2026</a></h3>
+                    <p class="card-excerpt">A comprehensive ranking of the continent's most enchanting historic festive squares from Salzburg to Tallinn.</p>
+                    <div class="card-footer">
+                        <span>12 min read</span>
+                        <a href="best-christmas-markets-europe-2026.html">Read Guide →</a>
+                    </div>
+                </div>
+            </article>
+            <!-- Article 2 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Hidden Places</span>
+                    <a href="hidden-places-germany.html"><img src="images/monschau-germany.jpg" alt="Hidden Places in Germany You've Never Heard Of"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">October 2026</span>
+                    <h3 class="card-title"><a href="hidden-places-germany.html">Hidden Places in Germany You've Never Heard Of</a></h3>
+                    <p class="card-excerpt">Venture off the beaten track to discover timber-framed medieval hamlets untouched by mass tourism.</p>
+                    <div class="card-footer">
+                        <span>8 min read</span>
+                        <a href="hidden-places-germany.html">Read Guide →</a>
+                    </div>
+                </div>
+            </article>
+            <!-- Article 3 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Travel Guides</span>
+                    <a href="best-time-to-visit-italy.html"><img src="images/italy-best-time.jpg" alt="Best Time to Visit Italy: A Month-by-Month Guide"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">September 2026</span>
+                    <h3 class="card-title"><a href="best-time-to-visit-italy.html">Best Time to Visit Italy: A Month-by-Month Guide</a></h3>
+                    <p class="card-excerpt">Avoid peak crowds and secure ideal weather with our definitive seasonal breakdown across Italian regions.</p>
+                    <div class="card-footer">
+                        <span>10 min read</span>
+                        <a href="best-time-to-visit-italy.html">Read Guide →</a>
+                    </div>
+                </div>
+            </article>
+            <!-- Article 4 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">City Guides</span>
+                    <a href="vienna-travel-guide.html"><img src="images/vienna-city-guide.jpg" alt="Vienna Travel Guide: Where to Go, Eat & Stay"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">August 2026</span>
+                    <h3 class="card-title"><a href="vienna-travel-guide.html">Vienna Travel Guide: Where to Go, Eat & Stay</a></h3>
+                    <p class="card-excerpt">Immerse yourself in grand coffeehouse culture, imperial palaces, and contemporary culinary brilliance.</p>
+                    <div class="card-footer">
+                        <span>14 min read</span>
+                        <a href="vienna-travel-guide.html">Read Guide →</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- NEWEST ARTICLES ROW -->
+    <section class="container" style="padding-bottom: 5rem;">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Recently Published</h2>
+                <p>Fresh dispatches from our correspondents across Europe</p>
+            </div>
+            <span style="font-size:0.85rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.08em;">Updated Daily</span>
+        </div>
+        <div class="article-grid">
+            <!-- New 1 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Alpine Escapes</span>
+                    <a href="salzburg-alpine-retreats.html"><img src="images/salzburg-market.jpg" alt="Winter in the Austrian Alps"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">2 days ago</span>
+                    <h3 class="card-title"><a href="salzburg-alpine-retreats.html">Quiet Alpine Retreats: Salzburg’s Mountain Valleys</a></h3>
+                    <p class="card-excerpt">Escape the festive crowds with these serene valley hideaways offering thermal springs and cozy lodges.</p>
+                    <div class="card-footer">
+                        <span>6 min read</span>
+                        <a href="salzburg-alpine-retreats.html">Read Story →</a>
+                    </div>
+                </div>
+            </article>
+            <!-- New 2 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Gastronomy</span>
+                    <a href="central-european-markets-food.html"><img src="images/budapest-basilica.jpg" alt="Central European Winter Cuisine"></a>
+                </div>
+                <div class="card-date">4 days ago</div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="central-european-markets-food.html">The Culinary Heritage of Central European Markets</a></h3>
+                    <p class="card-excerpt">From chimney cakes to spiced mulled wines, trace the centuries-old recipes warming European winters.</p>
+                    <div class="card-footer">
+                        <span>7 min read</span>
+                        <a href="central-european-markets-food.html">Read Story →</a>
+                    </div>
+                </div>
+            </article>
+            <!-- New 3 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Architecture</span>
+                    <a href="tallinn-old-town-secrets.html"><img src="images/tallinn-square.jpg" alt="Medieval Towns in Northern Europe"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">1 week ago</span>
+                    <h3 class="card-title"><a href="tallinn-old-town-secrets.html">Preserving the Middle Ages: Tallinn’s Old Town Secrets</a></h3>
+                    <p class="card-excerpt">An architectural exploration of Europe’s best-preserved Gothic merchant city.</p>
+                    <div class="card-footer">
+                        <span>9 min read</span>
+                        <a href="tallinn-old-town-secrets.html">Read Story →</a>
+                    </div>
+                </div>
+            </article>
+            <!-- New 4 -->
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Travel Guides</span>
+                    <a href="best-time-to-visit-europe.html"><img src="images/italy-best-time.jpg" alt="Best Time to Visit Europe"></a>
+                </div>
+                <div class="card-body">
+                    <span class="card-date">Just published</span>
+                    <h3 class="card-title"><a href="best-time-to-visit-europe.html">Best Time to Visit Europe: A Season-by-Season Guide</a></h3>
+                    <p class="card-excerpt">Weather patterns, crowd calendars, and price swings across all four seasons, mapped out so you can plan around what matters to you.</p>
+                    <div class="card-footer">
+                        <span>10 min read</span>
+                        <a href="best-time-to-visit-europe.html">Read Story →</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CATEGORY ROWS -->
+    <!-- 1. Seasonal Guides Row -->
+    <section class="container" id="seasonal" style="padding-bottom: 5rem;">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Seasonal Guides</h2>
+                <p>Timed celebrations and festive itineraries</p>
+            </div>
+            <a href="article.html" class="view-all-link">See all Seasonal Guides →</a>
+        </div>
+        <div class="article-grid">
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Seasonal</span>
+                    <a href="best-christmas-markets-europe-2026.html"><img src="images/cobbleway-hero.jpg" alt="Christmas Markets"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="best-christmas-markets-europe-2026.html">Best Christmas Markets in Europe 2026</a></h3>
+                    <p class="card-excerpt">Historic stalls, glittering lights, and festive traditions across 8 premier cities.</p>
+                    <div class="card-footer"><span>12 min read</span><a href="best-christmas-markets-europe-2026.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Seasonal</span>
+                    <a href="vienna-new-year.html"><img src="images/vienna-rathausplatz.jpg" alt="Vienna New Year"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="vienna-new-year.html">Ring in the New Year in Vienna’s Imperial Squares</a></h3>
+                    <p class="card-excerpt">Classical concerts, midnight fireworks over the Danube, and grand masked galas.</p>
+                    <div class="card-footer"><span>8 min read</span><a href="vienna-new-year.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Seasonal</span>
+                    <a href="alsace-spring.html"><img src="images/strasbourg-colmar.jpg" alt="Spring in Alsace"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="alsace-spring.html">Springtime in Alsace: Vineyards & Blossom Festivals</a></h3>
+                    <p class="card-excerpt">When the winter frost lifts from half-timbered canals and wine cellars reopen.</p>
+                    <div class="card-footer"><span>7 min read</span><a href="alsace-spring.html">Read →</a></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 2. Hidden Places Row -->
+    <section class="container" id="hidden-places" style="padding-bottom: 5rem;">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Hidden Places</h2>
+                <p>Secret villages and untouched corners</p>
+            </div>
+            <a href="article.html" class="view-all-link">See all Hidden Places →</a>
+        </div>
+        <div class="article-grid">
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Hidden Germany</span>
+                    <a href="monschau-village.html"><img src="images/monschau-germany.jpg" alt="Monschau"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="monschau-village.html">Monschau: The Valley Village Time Forgot</a></h3>
+                    <p class="card-excerpt">Tucked away in the Eifel mountains, discover winding slate-roof alleys and rushing streams.</p>
+                    <div class="card-footer"><span>6 min read</span><a href="monschau-village.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Hidden Italy</span>
+                    <a href="hidden-gems-italy.html"><img src="images/italy-best-time.jpg" alt="Civita di Bagnoregio"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="hidden-gems-italy.html">Hidden Gems in Italy: 7 Places Still Off the Tourist Trail</a></h3>
+                    <p class="card-excerpt">An isolated Etruscan marvel reachable only by a dramatic pedestrian footbridge.</p>
+                    <div class="card-footer"><span>8 min read</span><a href="hidden-gems-italy.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">Hidden Switzerland</span>
+                    <a href="guarda-switzerland.html"><img src="images/salzburg-market.jpg" alt="Guarda Switzerland"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="guarda-switzerland.html">Guarda: Engadin’s Sgraffito-Painted Mountain Haven</a></h3>
+                    <p class="card-excerpt">A pristine alpine village where traditional Romansh culture and architecture thrive.</p>
+                    <div class="card-footer"><span>7 min read</span><a href="guarda-switzerland.html">Read →</a></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 3. City Guides Row -->
+    <section class="container" id="city-guides" style="padding-bottom: 5rem;">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>City Guides</h2>
+                <p>Curated urban itineraries for discerning travelers</p>
+            </div>
+            <a href="article.html" class="view-all-link">See all City Guides →</a>
+        </div>
+        <div class="article-grid">
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">City Guide</span>
+                    <a href="vienna-travel-guide.html"><img src="images/vienna-city-guide.jpg" alt="Vienna Guide"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="vienna-travel-guide.html">Vienna Travel Guide: Where to Go, Eat & Stay</a></h3>
+                    <p class="card-excerpt">Imperial palaces, historic cafés, and vibrant arts districts mapped for your stay.</p>
+                    <div class="card-footer"><span>14 min read</span><a href="vienna-travel-guide.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">City Guide</span>
+                    <a href="prague-travel-guide.html"><img src="images/prague-square.jpg" alt="Prague Guide"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="prague-travel-guide.html">Prague Travel Guide: Castle, Old Town & Day Trips</a></h3>
+                    <p class="card-excerpt">Venture into Vinohrady and Letná for artisan roasters, craft bars, and quiet squares.</p>
+                    <div class="card-footer"><span>10 min read</span><a href="prague-travel-guide.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">City Guide</span>
+                    <a href="barcelona-travel-guide.html"><img src="images/cobbleway-hero.jpg" alt="Barcelona Guide"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="barcelona-travel-guide.html">Barcelona Travel Guide: Gaudí, Beaches & Where to Eat</a></h3>
+                    <p class="card-excerpt">Gaudí's essential sights, the best beaches, and tapas culture mapped for your stay.</p>
+                    <div class="card-footer"><span>10 min read</span><a href="barcelona-travel-guide.html">Read →</a></div>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="card-img-wrap">
+                    <span class="card-category">City Guide</span>
+                    <a href="rome-travel-guide.html"><img src="images/italy-best-time.jpg" alt="Rome Travel Guide"></a>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title"><a href="rome-travel-guide.html">Rome Travel Guide: What to See, Eat & Know Before You Go</a></h3>
+                    <p class="card-excerpt">What's actually worth queuing for, where locals eat, and the mistakes most first-timers make.</p>
+                    <div class="card-footer"><span>8 min read</span><a href="rome-travel-guide.html">Read →</a></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- MOST POPULAR SECTION -->
+    <section class="popular-section">
+        <div class="container">
+            <div class="popular-wrapper">
+                <div class="section-header" style="border-bottom: none; margin-bottom: 2rem; padding-bottom: 0;">
+                    <div class="section-title">
+                        <h2>Most Popular Articles</h2>
+                        <p>Our readers' most loved travel dispatches</p>
+                    </div>
+                </div>
+                <div class="popular-list">
+                    <div class="popular-item">
+                        <div class="popular-rank">01</div>
+                        <div class="popular-info">
+                            <h4><a href="best-christmas-markets-europe-2026.html">Best Christmas Markets in Europe 2026</a></h4>
+                            <span>Seasonal • 12 min read</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-rank">02</div>
+                        <div class="popular-info">
+                            <h4><a href="hidden-places-germany.html">Hidden Places in Germany You've Never Heard Of</a></h4>
+                            <span>Hidden Places • 8 min read</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-rank">03</div>
+                        <div class="popular-info">
+                            <h4><a href="best-time-to-visit-italy.html">Best Time to Visit Italy: A Month-by-Month Guide</a></h4>
+                            <span>Travel Guides • 10 min read</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-rank">04</div>
+                        <div class="popular-info">
+                            <h4><a href="vienna-travel-guide.html">Vienna Travel Guide: Where to Go, Eat & Stay</a></h4>
+                            <span>City Guides • 14 min read</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="popular-rank">05</div>
+                        <div class="popular-info">
+                            <h4><a href="tallinn-town-hall-square.html">Tallinn Town Hall Square: Europe’s Best Preserved Medieval Market</a></h4>
+                            <span>Seasonal • 7 min read</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST / MANIFESTO STRIP -->
+    <section class="manifesto-strip" id="about">
+        <div class="container">
+            <div class="manifesto-content">
+                <h2>About Cobbleway</h2>
+                <p>Cobbleway is an independent European travel journal dedicated to slow, thoughtful, and deeply researched exploration. We reject generic SEO filler and rushed listicles in favor of authentic local insights, timeless architectural heritage, and practical guides that respect your journey.</p>
+                <div class="manifesto-signature">Elena Rostova, Editor-in-Chief</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SIGNUP -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box">
+                <h3>The Cobbleway Dispatch</h3>
+                <p>Receive our fortnightly editorial letter featuring off-the-beaten-path European discoveries, seasonal guides, and exclusive travel essays.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to Cobbleway.');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn" style="padding: 0.85rem 1.5rem; white-space: nowrap;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;">LARK<span>VEIL</span></a>
+                    <p>An evergreen European travel publication dedicated to timeless architecture, hidden villages, and authentic cultural journeys.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Destinations</h4>
+                    <ul>
+                        <li><a href="index.html#destinations">Austria & Vienna</a></li>
+                        <li><a href="index.html#destinations">Germany & Bavaria</a></li>
+                        <li><a href="index.html#destinations">France & Alsace</a></li>
+                        <li><a href="index.html#destinations">Italy & Tuscany</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="index.html#seasonal">Seasonal Guides</a></li>
+                        <li><a href="index.html#hidden-places">Hidden Places</a></li>
+                        <li><a href="index.html#city-guides">City Guides</a></li>
+                        <li><a href="index.html">Editorial Essays</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Journal</h4>
+                    <ul>
+                        <li><a href="about.html">About Cobbleway</a></li>
+                        <li><a href="team.html">Editorial Team</a></li>
+                        <li><a href="contact.html">Contact & Press</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cobbleway Travel Journal. All rights reserved.</p>
+                <p>Curated with precision across Europe.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-input-wrap">
+                <input type="text" id="searchInput" placeholder="Search destinations, guides, or cities...">
+                <button class="search-close" id="closeSearchBtn">&times;</button>
+            </div>
+            <div class="search-suggestions">
+                <h5>Quick Suggestions</h5>
+                <ul>
+                    <li><a href="best-christmas-markets-europe-2026.html">Best Christmas Markets in Europe 2026</a></li>
+                    <li><a href="hidden-places-germany.html">Hidden Places in Germany You've Never Heard Of</a></li>
+                    <li><a href="best-time-to-visit-italy.html">Best Time to Visit Italy: A Month-by-Month Guide</a></li>
+                    <li><a href="vienna-travel-guide.html">Vienna Travel Guide: Where to Go, Eat & Stay</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR SEARCH MODAL -->
+    <script>
+        const searchModal = document.getElementById('searchModal');
+        const openSearchBtn = document.getElementById('openSearchBtn');
+        const closeSearchBtn = document.getElementById('closeSearchBtn');
+
+        openSearchBtn.addEventListener('click', () => {
+            searchModal.classList.add('active');
+            document.getElementById('searchInput').focus();
+        });
+
+        closeSearchBtn.addEventListener('click', () => {
+            searchModal.classList.remove('active');
+        });
+
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) {
+                searchModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
